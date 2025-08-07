@@ -1,0 +1,36 @@
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = false
+}
+
+// Task to run addition calculator
+task runAddition(type: JavaExec) {
+    group = 'deprecated-calculator'
+    description = 'Run addition calculator: ./gradlew :addition-module:runAddition -Pargs="10 5"'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.addition.AdditionCalculator'
+    if (project.hasProperty('args')) {
+        args = project.property('args').split(' ')
+    } else {
+        args = []
+    }
+}
+
+// Task for quick addition
+task add(type: JavaExec) {
+    group = 'deprecated-calculator'
+    description = 'Quick addition: ./gradlew :addition-module:add -Pa=10 -Pb=5'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.addition.AdditionCalculator'
+    if (project.hasProperty('a') && project.hasProperty('b')) {
+        args = [project.property('a'), project.property('b')]
+    } else {
+        doFirst {
+            throw new GradleException("Usage: ./gradlew :addition-module:add -Pa=<num1> -Pb=<num2>")
+        }
+    }
+}

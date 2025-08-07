@@ -1,0 +1,36 @@
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = false
+}
+
+// Task to run subtraction calculator
+task runSubtraction(type: JavaExec) {
+    group = 'deprecated-calculator'
+    description = 'Run subtraction calculator: ./gradlew :subtraction-module:runSubtraction -Pargs="15 5"'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.subtraction.SubtractionCalculator'
+    if (project.hasProperty('args')) {
+        args = project.property('args').split(' ')
+    } else {
+        args = []
+    }
+}
+
+// Task for quick subtraction
+task subtract(type: JavaExec) {
+    group = 'deprecated-calculator'
+    description = 'Quick subtraction: ./gradlew :subtraction-module:subtract -Pa=15 -Pb=5'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.subtraction.SubtractionCalculator'
+    if (project.hasProperty('a') && project.hasProperty('b')) {
+        args = [project.property('a'), project.property('b')]
+    } else {
+        doFirst {
+            throw new GradleException("Usage: ./gradlew :subtraction-module:subtract -Pa=<num1> -Pb=<num2>")
+        }
+    }
+}

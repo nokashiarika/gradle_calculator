@@ -1,0 +1,6 @@
+rootProject.name = 'gradle-calculator'
+
+include 'addition-module'
+include 'subtraction-module'
+include 'calculator-core'
+include 'tests'

@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.3.12.RELEASE'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+}
+
+allprojects {
+    group = 'com.example'
+    version = '1.0.0'
+    
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+    
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+    
+    dependencies {
+        implementation 'org.springframework.boot:spring-boot-starter'
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+        
+        // Lombok - deprecated but Java 8 compatible version
+        compileOnly 'org.projectlombok:lombok:1.18.12'
+        annotationProcessor 'org.projectlombok:lombok:1.18.12'
+        
+        // Hibernate - using older version compatible with Spring Boot 2.3.x
+        implementation 'org.hibernate:hibernate-core:5.4.32.Final'
+        
+        // H2 Database for simplicity
+        runtimeOnly 'com.h2database:h2:1.4.200'
+        
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    }
+    
+    test {
+        useJUnitPlatform()
+    }
+}
+
+// Root project doesn't need to be bootJar
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = false
+}

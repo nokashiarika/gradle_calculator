@@ -1,0 +1,13 @@
+dependencies {
+    implementation project(':addition-module')
+    implementation project(':subtraction-module')
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = true
+}

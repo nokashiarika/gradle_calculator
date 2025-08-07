@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - CalculatorIntegrationTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>CalculatorIntegrationTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.calculator.html">com.example.calculator</a> &gt; CalculatorIntegrationTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">4</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1.113s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">testCalculateAddition()</td>
+<td class="success">0.130s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testCalculationHistory()</td>
+<td class="success">0.153s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testDeprecatedAddEndpoint()</td>
+<td class="success">0.443s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testHealthEndpoint()</td>
+<td class="success">0.387s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>10:26:14.470 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+10:26:14.478 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+10:26:14.523 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.example.calculator.CalculatorIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+10:26:14.537 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.example.calculator.CalculatorIntegrationTest], using SpringBootContextLoader
+10:26:14.539 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTest-context.xml] does not exist
+10:26:14.540 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTestContext.groovy] does not exist
+10:26:14.540 [Test worker] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.example.calculator.CalculatorIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+10:26:14.582 [Test worker] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.example.calculator.CalculatorIntegrationTest]
+10:26:14.701 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.example.calculator.CalculatorIntegrationTest]: using defaults.
+10:26:14.702 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+10:26:14.715 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@54a5ca43, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@8b6652e, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@7bcefdd3, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@17a8e80f, org.springframework.test.context.support.DirtiesContextTestExecutionListener@6da5df6b, org.springframework.test.context.transaction.TransactionalTestExecutionListener@568158e4, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@5a2d0782, org.springframework.test.context.event.EventPublishingTestExecutionListener@a157458, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4908bcf6, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@15929b4b, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@27b19f6c, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@6279876, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@a447b48, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@b8de188]
+10:26:14.718 [Test worker] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@2f61e02c testClass = CalculatorIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@281633f8 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71cec11e, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5d374279, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4c494ee5, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@cbe7384, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@284e23a7], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]], class annotated with @DirtiesContext [false] with mode [null].
+10:26:14.731 [Test worker] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@2f61e02c testClass = CalculatorIntegrationTest, testInstance = com.example.calculator.CalculatorIntegrationTest@5cae836, testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@281633f8 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71cec11e, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5d374279, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4c494ee5, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@cbe7384, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@284e23a7], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]]].
+10:26:14.790 [Test worker] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2025-08-07 10:26:15 - Starting CalculatorIntegrationTest on Parsas-MacBook-Pro.local with PID 91286 (started by nokash in /Users/nokash/Desktop/Simple Apps/GradleCalculator/tests)
+2025-08-07 10:26:15 - Running with Spring Boot v2.3.12.RELEASE, Spring v5.2.15.RELEASE
+2025-08-07 10:26:15 - No active profile set, falling back to default profiles: default
+2025-08-07 10:26:15 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-07 10:26:16 - Finished Spring Data repository scanning in 126ms. Found 1 JPA repository interfaces.
+2025-08-07 10:26:16 - Tomcat initialized with port(s): 0 (http)
+2025-08-07 10:26:16 - Starting service [Tomcat]
+2025-08-07 10:26:16 - Starting Servlet engine: [Apache Tomcat/9.0.46]
+2025-08-07 10:26:17 - Initializing Spring embedded WebApplicationContext
+2025-08-07 10:26:17 - Root WebApplicationContext: initialization completed in 1927 ms
+2025-08-07 10:26:17 - HikariPool-1 - Starting...
+2025-08-07 10:26:17 - HikariPool-1 - Start completed.
+2025-08-07 10:26:17 - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:calculatordb'
+2025-08-07 10:26:17 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-07 10:26:17 - HHH000412: Hibernate ORM core version 5.4.32.Final
+2025-08-07 10:26:18 - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2025-08-07 10:26:18 - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2025-08-07 10:26:18 - 
+    
+    drop table if exists calculation_history CASCADE 
+Hibernate: 
+    
+    drop table if exists calculation_history CASCADE 
+2025-08-07 10:26:18 - 
+    
+    create table calculation_history (
+       id bigint generated by default as identity,
+        calculation_time timestamp,
+        first_operand decimal(19,2),
+        operation_type varchar(20) not null,
+        result decimal(19,2),
+        second_operand decimal(19,2),
+        user_session varchar(100),
+        primary key (id)
+    )
+Hibernate: 
+    
+    create table calculation_history (
+       id bigint generated by default as identity,
+        calculation_time timestamp,
+        first_operand decimal(19,2),
+        operation_type varchar(20) not null,
+        result decimal(19,2),
+        second_operand decimal(19,2),
+        user_session varchar(100),
+        primary key (id)
+    )
+2025-08-07 10:26:18 - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2025-08-07 10:26:18 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-07 10:26:19 - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-07 10:26:19 - Initializing ExecutorService 'applicationTaskExecutor'
+2025-08-07 10:26:19 - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-08-07 10:26:20 - 6 mappings in 'requestMappingHandlerMapping'
+2025-08-07 10:26:20 - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-08-07 10:26:20 - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-08-07 10:26:20 - Tomcat started on port(s): 62328 (http) with context path ''
+2025-08-07 10:26:20 - Started CalculatorIntegrationTest in 5.657 seconds (JVM running for 6.908)
+2025-08-07 10:26:20 - HTTP GET http://localhost:62328/api/calculator/health
+2025-08-07 10:26:20 - Accept=[application/json, application/*+json]
+2025-08-07 10:26:20 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-07 10:26:20 - Initializing Servlet 'dispatcherServlet'
+2025-08-07 10:26:20 - Detected StandardServletMultipartResolver
+2025-08-07 10:26:20 - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-08-07 10:26:20 - Completed initialization in 47 ms
+2025-08-07 10:26:20 - GET &quot;/api/calculator/health&quot;, parameters={}
+2025-08-07 10:26:20 - Mapped to com.example.calculator.controller.CalculatorController#health()
+2025-08-07 10:26:20 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-08-07 10:26:20 - Writing [{java.version=1.8.0_462, service=Calculator API, version=1.0.0-DEPRECATED, status=UP}]
+2025-08-07 10:26:20 - Response 200 OK
+2025-08-07 10:26:20 - Completed 200 OK
+2025-08-07 10:26:20 - Reading to [java.util.Map&lt;?, ?&gt;]
+2025-08-07 10:26:20 - HTTP GET http://localhost:62328/api/calculator/add?a=10&amp;b=5
+2025-08-07 10:26:20 - Accept=[application/json, application/*+json]
+2025-08-07 10:26:20 - GET &quot;/api/calculator/add?a=10&amp;b=5&quot;, parameters={masked}
+2025-08-07 10:26:20 - Mapped to com.example.calculator.controller.CalculatorController#addNumbers(String, String, HttpServletRequest)
+2025-08-07 10:26:20 - Using deprecated direct addition endpoint
+2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=10, secondOperand=5, operation=addition, userSession=47D7FA3FBCC6507526FADCE973D9BC65)
+2025-08-07 10:26:21 - Adding 10 + 5
+2025-08-07 10:26:21 - Result: 15
+2025-08-07 10:26:21 - 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.095]
+2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [10]
+2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [ADDITION]
+2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [15]
+2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [5]
+2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [47D7FA3FBCC6507526FADCE973D9BC65]
+2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [{result=15, deprecated=true, operation=addition}]
+2025-08-07 10:26:21 - Completed 200 OK
+2025-08-07 10:26:21 - Response 200 OK
+2025-08-07 10:26:21 - Reading to [java.util.Map&lt;?, ?&gt;]
+2025-08-07 10:26:21 - HTTP POST http://localhost:62328/api/calculator/calculate
+2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)] as &quot;application/json&quot;
+2025-08-07 10:26:21 - POST &quot;/api/calculator/calculate&quot;, parameters={}
+2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
+2025-08-07 10:26:21 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-sessio (truncated)...]
+2025-08-07 10:26:21 - Received calculation request from IP: 127.0.0.1
+2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)
+2025-08-07 10:26:21 - Adding 10.5 + 5.3
+2025-08-07 10:26:21 - Result: 15.8
+2025-08-07 10:26:21 - 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.437]
+2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [10.5]
+2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [ADDITION]
+2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [15.8]
+2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [5.3]
+2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [test-session]
+2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [CalculationResponse(calculationId=2, firstOperand=10.5, secondOperand=5.3, operation=addition, resul (truncated)...]
+2025-08-07 10:26:21 - Response 200 OK
+2025-08-07 10:26:21 - Completed 200 OK
+2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse]
+2025-08-07 10:26:21 - HTTP POST http://localhost:62328/api/calculator/calculate
+2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)] as &quot;application/json&quot;
+2025-08-07 10:26:21 - POST &quot;/api/calculator/calculate&quot;, parameters={}
+2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
+2025-08-07 10:26:21 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session- (truncated)...]
+2025-08-07 10:26:21 - Received calculation request from IP: 127.0.0.1
+2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)
+2025-08-07 10:26:21 - Subtracting 7 - 3
+2025-08-07 10:26:21 - Result: 4
+2025-08-07 10:26:21 - 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    /* insert com.example.calculator.entity.CalculationHistory
+        */ insert 
+        into
+            calculation_history
+            (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
+        values
+            (null, ?, ?, ?, ?, ?, ?)
+2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.482]
+2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [7]
+2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [SUBTRACTION]
+2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [4]
+2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [3]
+2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [test-session-history]
+2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [CalculationResponse(calculationId=3, firstOperand=7, secondOperand=3, operation=subtraction, result= (truncated)...]
+2025-08-07 10:26:21 - Response 200 OK
+2025-08-07 10:26:21 - Completed 200 OK
+2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse]
+2025-08-07 10:26:21 - HTTP GET http://localhost:62328/api/calculator/history?session=test-session-history&amp;limit=5
+2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
+2025-08-07 10:26:21 - GET &quot;/api/calculator/history?session=test-session-history&amp;limit=5&quot;, parameters={masked}
+2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#getHistory(String, int, HttpServletRequest)
+2025-08-07 10:26:21 - 
+    /* dynamic native SQL query */ SELECT
+        * 
+    FROM
+        calculation_history 
+    WHERE
+        user_session = ? 
+    ORDER BY
+        calculation_time DESC LIMIT ?
+Hibernate: 
+    /* dynamic native SQL query */ SELECT
+        * 
+    FROM
+        calculation_history 
+    WHERE
+        user_session = ? 
+    ORDER BY
+        calculation_time DESC LIMIT ?
+2025-08-07 10:26:21 - binding parameter [1] as [VARCHAR] - [test-session-history]
+2025-08-07 10:26:21 - binding parameter [2] as [INTEGER] - [5]
+2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-08-07 10:26:21 - Writing [[CalculationResponse(calculationId=3, firstOperand=7.00, secondOperand=3.00, operation=subtraction,  (truncated)...]
+2025-08-07 10:26:21 - Completed 200 OK
+2025-08-07 10:26:21 - Response 200 OK
+2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse[]]
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 6.9.4</a> at Aug 7, 2025 10:26:21 AM</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Deprecated application configuration for Java 8 compatibility
+spring:
+  application:
+    name: deprecated-calculator
+  
+  # Deprecated H2 database configuration
+  datasource:
+    url: jdbc:h2:mem:calculatordb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+    
+  # Deprecated JPA/Hibernate configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        # Deprecated Hibernate properties
+        jdbc:
+          time_zone: UTC
+        
+  # Deprecated H2 console configuration
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  
+  # Deprecated server configuration
+  server:
+    port: 8080
+    servlet:
+      context-path: /
+      session:
+        timeout: 30m
+        
+# Deprecated logging configuration
+logging:
+  level:
+    com.example: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    
+# Deprecated management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
