@@ -1,6 +1,23 @@
 rootProject.name = 'gradle-calculator'
 
+// Platform/BOM module for dependency alignment
+include 'platform'
+
+// Core domain modules
+include 'value-module'
+include 'validation-module'
+include 'logging-module'
+include 'metrics-module'
+
+// Business logic modules
 include 'addition-module'
 include 'subtraction-module'
+include 'expression-module'
+include 'history-module'
+
+// Application modules
 include 'calculator-core'
 include 'tests'
+
+// Note: VERSION_CATALOGS feature preview requires Gradle 7+
+// For Gradle 6.9, we use the catalog file for documentation purposes

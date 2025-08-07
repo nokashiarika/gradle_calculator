@@ -1,13 +1,287 @@
+// Calculator Core - Main Spring Boot Application
+// This module orchestrates all other modules and provides the web interface
+
+plugins {
+    id 'java-library'
+    id 'application'
+    id 'distribution'
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+version = "${coreModuleVersion}"
+description = "Main calculator application with REST API and web interface"
+
+repositories {
+    mavenCentral()
+}
+
+// Apply common configuration
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
 dependencies {
-    implementation project(':addition-module')
-    implementation project(':subtraction-module')
+    // Platform for version alignment
+    implementation platform(project(':platform'))
+    
+    // Core infrastructure modules - foundational dependencies
+    // These provide the Value API, so we use api to expose them
+    api project(':value-module')  // Value types are part of our API
+    implementation project(':validation-module')  // Internal validation
+    implementation project(':logging-module')     // Internal logging
+    implementation project(':metrics-module')     // Internal metrics
+    
+    // Advanced feature modules - depend on core modules
+    implementation project(':expression-module')  // Internal expression parsing
+    implementation project(':history-module')     // Internal history management
+    
+    // Business logic modules - depend on core and advanced modules
+    implementation project(':addition-module')    // Internal calculation logic
+    implementation project(':subtraction-module') // Internal calculation logic
+    
+    // Spring Boot starters - versions managed by platform
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    implementation 'org.springframework.boot:spring-boot-starter-integration'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    
+    // Configuration processing
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    
+    // Development tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    
+    // Runtime database
+    runtimeOnly 'com.h2database:h2'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'com.tngtech.archunit:archunit-junit5'
+}
+
+// Application configuration
+application {
+    mainClass = 'com.example.calculator.CalculatorApplication'
+    applicationDefaultJvmArgs = [
+        '-Xms256m',
+        '-Xmx1g',
+        '-XX:+UseG1GC',
+        '-Dspring.profiles.active=production'
+    ]
+}
+
+// Distribution configuration
+distributions {
+    main {
+        distributionBaseName = 'calculator-app'
+        contents {
+            from(tasks.bootJar) {
+                into 'lib'
+            }
+            from(file('src/main/scripts')) {
+                into 'bin'
+                fileMode = 0755
+            }
+            from(file('src/main/resources/application.yml')) {
+                into 'config'
+            }
+        }
+    }
+}
+
+// Module-specific tasks for the main application
+task generateBuildInfo {
+    group = 'build'
+    description = 'Generate build information for the application'
+    
+    doLast {
+        def buildInfoDir = file("${buildDir}/generated/build-info")
+        buildInfoDir.mkdirs()
+        
+        def buildInfoFile = file("${buildInfoDir}/build-info.properties")
+        buildInfoFile.text = """application.name=${project.name}
+application.version=${version}
+application.description=${description}
+build.time=${java.time.Instant.now()}
+build.user=${System.getProperty('user.name')}
+build.java.version=${System.getProperty('java.version')}
+build.gradle.version=${gradle.gradleVersion}
+git.branch=${System.getenv('GIT_BRANCH') ?: 'unknown'}
+git.commit=${System.getenv('GIT_COMMIT') ?: 'unknown'}"""
+    }
+}
+
+// Health check task
+task healthCheck {
+    group = 'verification'
+    description = 'Performs health checks on the application'
+    
+    doLast {
+        println "=== Application Health Check ==="
+        println "✓ Application: ${project.name}"
+        println "✓ Version: ${version}"
+        println "✓ Java version: ${System.getProperty('java.version')}"
+        println "✓ Available processors: ${Runtime.getRuntime().availableProcessors()}"
+        println "✓ Max memory: ${Runtime.getRuntime().maxMemory() / 1024 / 1024} MB"
+        
+        // Check if all required modules are available
+        project.configurations.runtimeClasspath.files.findAll { 
+            it.name.contains('value-module') || 
+            it.name.contains('validation-module') ||
+            it.name.contains('addition-module') ||
+            it.name.contains('subtraction-module')
+        }.each { file ->
+            println "✓ Module found: ${file.name}"
+        }
+    }
+}
+
+// Performance test task
+task performanceTest(type: Test) {
+    group = 'verification'
+    description = 'Run performance tests'
+    
+    useJUnitPlatform {
+        includeTags 'performance'
+    }
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+    
+    systemProperty 'test.performance.enabled', 'true'
+    maxHeapSize = '2g'
+}
+
+// Security scan task
+task securityScan {
+    group = 'verification'
+    description = 'Perform security scan of dependencies'
+    
+    doLast {
+        println "=== Security Scan ==="
+        configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+            def id = artifact.moduleVersion.id
+            if (id.version.contains('SNAPSHOT') || id.version.matches('.*[Bb]eta.*') || id.version.matches('.*[Aa]lpha.*')) {
+                println "⚠️  Potentially unstable dependency: ${id.group}:${id.name}:${id.version}"
+            }
+        }
+        println "Security scan completed"
+    }
+}
+
+// API documentation aggregation
+task aggregateApiDocs {
+    group = 'documentation'
+    description = 'Aggregate API documentation from all modules'
+    
+    dependsOn ':value-module:generateApiDocs'
+    
+    doLast {
+        def docsDir = file("${buildDir}/docs/api-aggregate")
+        docsDir.mkdirs()
+        
+        // Copy docs from modules
+        copy {
+            from project(':value-module').file("${project(':value-module').buildDir}/docs/api")
+            into "${docsDir}/value-module"
+        }
+        
+        // Generate index
+        def indexFile = file("${docsDir}/index.html")
+        indexFile.text = """<!DOCTYPE html>
+<html>
+<head><title>Calculator API Documentation</title></head>
+<body>
+<h1>Calculator Application API Documentation</h1>
+<h2>Modules:</h2>
+<ul>
+    <li><a href="value-module/index.html">Value Module API</a></li>
+</ul>
+<p>Generated: ${new Date()}</p>
+</body>
+</html>"""
+    }
+}
+
+// Docker preparation task
+task prepareDocker {
+    group = 'docker'
+    description = 'Prepare files for Docker image creation'
+    
+    dependsOn bootJar
+    
+    doLast {
+        def dockerDir = file("${buildDir}/docker")
+        dockerDir.mkdirs()
+        
+        // Copy application JAR
+        copy {
+            from bootJar.outputs.files
+            into dockerDir
+            rename { "app.jar" }
+        }
+        
+        // Generate Dockerfile
+        def dockerfile = file("${dockerDir}/Dockerfile")
+        dockerfile.text = """FROM openjdk:8-jre-alpine
+VOLUME /tmp
+COPY app.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]"""
+        
+        println "Docker files prepared in ${dockerDir}"
+    }
 }
 
 jar {
     enabled = true
     archiveClassifier = ''
+    
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator Core Application',
+            'Implementation-Version': version,
+            'Implementation-Vendor': 'Calculator Team',
+            'Main-Class': application.mainClass.get(),
+            'Class-Path': configurations.runtimeClasspath.files.collect { it.name }.join(' '),
+            'Built-By': System.getProperty('user.name'),
+            'Built-Date': new Date(),
+            'Built-JDK': System.getProperty('java.version'),
+            'Built-Gradle': gradle.gradleVersion,
+            'Application-Name': project.name,
+            'Application-Version': version
+        )
+    }
 }
 
 bootJar {
     enabled = true
+    dependsOn generateBuildInfo
+    
+    // Include build info in the JAR
+    from("${buildDir}/generated/build-info") {
+        into 'BOOT-INF/classes'
+    }
+    
+    // Custom file name
+    archiveFileName = "${project.name}-${version}.jar"
+    
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator Spring Boot Application',
+            'Implementation-Version': version,
+            'Start-Class': application.mainClass.get(),
+            'Spring-Boot-Version': '2.3.12.RELEASE'
+        )
+    }
 }

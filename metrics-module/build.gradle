@@ -1,0 +1,50 @@
+// Metrics module - Performance monitoring and metrics collection
+version = "1.4.0"
+
+dependencies {
+    // Dependencies on core modules
+    implementation project(':value-module')
+    implementation project(':logging-module')
+    
+    // Micrometer for metrics
+    implementation "io.micrometer:micrometer-core:1.7.12"
+    implementation "io.micrometer:micrometer-registry-prometheus:1.7.12"
+    
+    // Spring Boot Actuator for metrics endpoints
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    
+    // Custom metrics and monitoring
+    implementation "io.dropwizard.metrics:metrics-core:4.2.12"
+    implementation "io.dropwizard.metrics:metrics-jvm:4.2.12"
+    
+    // Time series data
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    
+    // Performance testing utilities
+    implementation "org.openjdk.jmh:jmh-core:1.35"
+    annotationProcessor "org.openjdk.jmh:jmh-generator-annprocess:1.35"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Metrics and Monitoring Module',
+            'Implementation-Version': version,
+            'Module-Dependencies': 'value-module,logging-module'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}
+
+// JMH benchmark task
+task benchmark(type: JavaExec) {
+    group = 'benchmark'
+    description = 'Run JMH benchmarks'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'org.openjdk.jmh.Main'
+}

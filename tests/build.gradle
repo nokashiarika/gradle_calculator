@@ -1,11 +1,55 @@
+// Tests module version
+version = "${testsModuleVersion}"
+
+// Custom test configurations
+configurations {
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
 dependencies {
+    // Module dependencies for testing
     testImplementation project(':calculator-core')
     testImplementation project(':addition-module')
     testImplementation project(':subtraction-module')
     
+    // Test dependencies with versions from gradle.properties
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.6.3'
-    testImplementation 'org.mockito:mockito-core:3.3.3'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    
+    // Test fixtures from other modules (if they have testFixtures)
+    // testImplementation testFixtures(project(':calculator-core'))
+    
+    // Dependencies for integration tests
+    integrationTestImplementation project(':calculator-core')
+    integrationTestImplementation 'org.testcontainers:junit-jupiter:1.17.6'
+    
+    // Performance test dependencies
+    testImplementation 'org.openjdk.jmh:jmh-core:1.35'
+    testAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.35'
+}
+
+// Source sets for different types of tests
+sourceSets {
+    integrationTest {
+        java {
+            compileClasspath += sourceSets.main.output
+            runtimeClasspath += sourceSets.main.output
+        }
+    }
+}
+
+// Integration test task
+task integrationTest(type: Test) {
+    description = 'Runs integration tests.'
+    group = 'verification'
+    
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+    shouldRunAfter test
 }
 
 test {

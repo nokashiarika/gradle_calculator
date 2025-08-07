@@ -1,0 +1,40 @@
+// Logging module - Centralized logging infrastructure
+version = "1.3.0"
+
+dependencies {
+    // Dependency on value module for logging Value operations
+    implementation project(':value-module')
+    
+    // Advanced logging framework
+    implementation "org.slf4j:slf4j-api:1.7.36"
+    implementation "ch.qos.logback:logback-classic:1.2.12"
+    implementation "ch.qos.logback:logback-core:1.2.12"
+    
+    // Structured logging with JSON
+    implementation "net.logstash.logback:logstash-logback-encoder:7.2"
+    
+    // Micrometer for metrics integration
+    implementation "io.micrometer:micrometer-core:1.7.12"
+    
+    // Async logging
+    implementation "com.lmax:disruptor:3.4.4"
+    
+    // MDC and context utilities
+    implementation "org.apache.commons:commons-lang3:3.12.0"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Logging Infrastructure Module',
+            'Implementation-Version': version,
+            'Module-Dependencies': 'value-module'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}

@@ -1,0 +1,53 @@
+// History module - Advanced calculation history management
+version = "1.6.0"
+
+dependencies {
+    // Core dependencies - complex dependency chain
+    implementation project(':value-module')
+    implementation project(':validation-module')
+    implementation project(':logging-module')
+    implementation project(':metrics-module')
+    
+    // Database and persistence
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-data-redis"
+    
+    // Caching
+    implementation "org.springframework.boot:spring-boot-starter-cache"
+    implementation "com.github.ben-manes.caffeine:caffeine:3.1.1"
+    
+    // Search capabilities
+    implementation "org.elasticsearch.client:elasticsearch-rest-high-level-client:7.17.6"
+    
+    // Event sourcing
+    implementation "org.axonframework:axon-spring-boot-starter:4.6.2"
+    
+    // JSON processing
+    implementation "com.fasterxml.jackson.core:jackson-databind:2.11.4"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.11.4"
+    
+    // Query DSL
+    implementation "com.querydsl:querydsl-jpa:5.0.0"
+    annotationProcessor "com.querydsl:querydsl-apt:5.0.0:jpa"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Advanced History Management Module',
+            'Implementation-Version': version,
+            'Module-Dependencies': 'value-module,validation-module,logging-module,metrics-module'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}
+
+// Generate QueryDSL classes
+compileJava {
+    options.annotationProcessorGeneratedSourcesDirectory = file("src/main/generated")
+}

@@ -1,0 +1,131 @@
+// Platform/BOM module for dependency version alignment
+// This ensures all modules use compatible versions
+
+plugins {
+    id 'java-platform'
+    id 'maven-publish'
+}
+
+// This is a platform that provides version constraints
+javaPlatform {
+    allowDependencies()
+}
+
+dependencies {
+    // Spring Boot BOM - this controls all Spring Boot related versions
+    api platform('org.springframework.boot:spring-boot-dependencies:2.3.12.RELEASE')
+    
+    // Spring Cloud BOM for cloud-native features
+    api platform('org.springframework.cloud:spring-cloud-dependencies:2020.0.6')
+    
+    // Custom constraints for libraries not in Spring Boot BOM
+    constraints {
+        // JSON Processing
+        api 'com.fasterxml.jackson.core:jackson-databind:2.11.4'
+        api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.11.4'
+        
+        // Utility Libraries
+        api 'com.google.guava:guava:31.1-jre'
+        api 'org.apache.commons:commons-lang3:3.12.0'
+        api 'org.apache.commons:commons-math3:3.6.1'
+        api 'commons-io:commons-io:2.11.0'
+        
+        // Expression Parsing
+        api 'org.antlr:antlr4-runtime:4.9.3'
+        api 'net.objecthunter:exp4j:0.4.8'
+        api 'org.codehaus.janino:janino:3.1.6'
+        api 'org.apache.commons:commons-jexl3:3.2.1'
+        
+        // Monitoring and Metrics
+        api 'io.micrometer:micrometer-core:1.7.12'
+        api 'io.micrometer:micrometer-registry-prometheus:1.7.12'
+        api 'io.dropwizard.metrics:metrics-core:4.2.12'
+        api 'io.dropwizard.metrics:metrics-jvm:4.2.12'
+        
+        // Logging
+        api 'net.logstash.logback:logstash-logback-encoder:7.2'
+        api 'com.lmax:disruptor:3.4.4'
+        
+        // Validation
+        api 'org.hibernate.validator:hibernate-validator:6.2.5.Final'
+        api 'javax.validation:validation-api:2.0.1.Final'
+        
+        // Event Sourcing and Messaging
+        api 'org.axonframework:axon-spring-boot-starter:4.6.2'
+        
+        // Caching
+        api 'com.github.ben-manes.caffeine:caffeine:3.1.1'
+        api 'org.ehcache:ehcache:3.10.0'
+        
+        // Database
+        api 'com.h2database:h2:1.4.200'
+        api 'org.postgresql:postgresql:42.5.4'
+        api 'org.liquibase:liquibase-core:4.9.1'
+        
+        // Testing
+        api 'org.testcontainers:junit-jupiter:1.17.6'
+        api 'com.tngtech.archunit:archunit-junit5:0.23.1'
+        
+        // Performance Testing
+        api 'org.openjdk.jmh:jmh-core:1.35'
+        api 'org.openjdk.jmh:jmh-generator-annprocess:1.35'
+        
+        // Code Quality
+        api 'com.github.spotbugs:spotbugs-annotations:4.7.3'
+        api 'net.jqwik:jqwik:1.7.2'
+        
+        // Search and Indexing
+        api 'org.elasticsearch.client:elasticsearch-rest-high-level-client:7.17.6'
+        
+        // Parser Generation
+        api 'com.github.javaparser:javaparser-core:3.24.4'
+        
+        // Regular Expressions
+        api 'com.google.re2j:re2j:1.6'
+        
+        // Reactive Streams
+        api 'io.projectreactor:reactor-core:3.3.17.RELEASE'
+        
+        // Security Testing
+        api 'org.springframework.security:spring-security-test:5.3.9.RELEASE'
+    }
+}
+
+// Publishing configuration for the platform
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.javaPlatform
+            
+            pom {
+                name = 'Calculator Platform'
+                description = 'BOM/Platform for Calculator multi-module project'
+                
+                developers {
+                    developer {
+                        id = 'calculator-team'
+                        name = 'Calculator Development Team'
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Version alignment reporting
+task platformDependencyInsight(type: DependencyInsightReportTask) {
+    description = 'Shows insight into dependencies of the platform'
+    group = 'help'
+}
+
+// Task to show all constraints
+task showConstraints {
+    description = 'Shows all dependency constraints defined in this platform'
+    group = 'help'
+    doLast {
+        println "=== Platform Dependency Constraints ==="
+        configurations.apiElements.allDependencyConstraints.each { constraint ->
+            println "${constraint.group}:${constraint.name}:${constraint.version}"
+        }
+    }
+}

@@ -1,0 +1,157 @@
+# Version Catalog for centralized dependency management
+# This provides a single source of truth for all dependency versions
+
+[versions]
+# Core Spring Boot versions
+springBoot = "2.3.12.RELEASE"
+springDependencyManagement = "1.0.11.RELEASE"
+springCloud = "2020.0.6"
+springSecurity = "5.3.9.RELEASE"
+
+# Database versions
+hibernate = "5.4.32.Final"
+h2 = "1.4.200"
+postgresql = "42.5.4"
+liquibase = "4.9.1"
+
+# Testing versions
+junit = "5.6.3"
+mockito = "3.3.3"
+testcontainers = "1.17.6"
+archunit = "0.23.1"
+
+# Utility libraries
+lombok = "1.18.12"
+jackson = "2.11.4"
+guava = "31.1-jre"
+commonsLang = "3.12.0"
+commonsMath = "3.6.1"
+commonsIo = "2.11.0"
+
+# Monitoring and metrics
+micrometer = "1.7.12"
+prometheus = "1.8.5"
+dropwizard = "4.2.12"
+
+# Logging
+logback = "1.2.12"
+slf4j = "1.7.36"
+logstash = "7.2"
+
+# Security and validation
+hibernateValidator = "6.2.5.Final"
+javaxValidation = "2.0.1.Final"
+
+# Expression parsing and math
+antlr = "4.9.3"
+exp4j = "0.4.8"
+janino = "3.1.6"
+jexl = "3.2.1"
+
+# Caching
+caffeine = "3.1.1"
+ehcache = "3.10.0"
+
+# Event sourcing and messaging
+axon = "4.6.2"
+disruptor = "3.4.4"
+
+# Build and quality tools
+spotbugs = "4.7.3"
+pmd = "6.55.0"
+checkstyle = "10.3.4"
+jacoco = "0.8.7"
+
+# Performance testing
+jmh = "1.35"
+
+[libraries]
+# Spring Boot starters
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "springBoot" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "springBoot" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "springBoot" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator", version.ref = "springBoot" }
+spring-boot-starter-cache = { module = "org.springframework.boot:spring-boot-starter-cache", version.ref = "springBoot" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation", version.ref = "springBoot" }
+spring-boot-starter-websocket = { module = "org.springframework.boot:spring-boot-starter-websocket", version.ref = "springBoot" }
+spring-boot-starter-integration = { module = "org.springframework.boot:spring-boot-starter-integration", version.ref = "springBoot" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "springBoot" }
+
+# Database
+hibernate-core = { module = "org.hibernate:hibernate-core", version.ref = "hibernate" }
+h2-database = { module = "com.h2database:h2", version.ref = "h2" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+# Utility libraries
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commonsLang" }
+commons-math3 = { module = "org.apache.commons:commons-math3", version.ref = "commonsMath" }
+commons-io = { module = "commons-io:commons-io", version.ref = "commonsIo" }
+
+# Testing
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+testcontainers-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
+archunit = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+
+# Monitoring
+micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer" }
+micrometer-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "micrometer" }
+dropwizard-metrics = { module = "io.dropwizard.metrics:metrics-core", version.ref = "dropwizard" }
+
+# Logging
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+logstash-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash" }
+
+# Expression parsing
+antlr-runtime = { module = "org.antlr:antlr4-runtime", version.ref = "antlr" }
+exp4j = { module = "net.objecthunter:exp4j", version.ref = "exp4j" }
+janino = { module = "org.codehaus.janino:janino", version.ref = "janino" }
+commons-jexl3 = { module = "org.apache.commons:commons-jexl3", version.ref = "jexl" }
+
+# Performance
+jmh-core = { module = "org.openjdk.jmh:jmh-core", version.ref = "jmh" }
+jmh-generator = { module = "org.openjdk.jmh:jmh-generator-annprocess", version.ref = "jmh" }
+
+# Event sourcing
+axon-spring-boot = { module = "org.axonframework:axon-spring-boot-starter", version.ref = "axon" }
+disruptor = { module = "com.lmax:disruptor", version.ref = "disruptor" }
+
+# Validation
+hibernate-validator = { module = "org.hibernate.validator:hibernate-validator", version.ref = "hibernateValidator" }
+javax-validation = { module = "javax.validation:validation-api", version.ref = "javaxValidation" }
+
+[bundles]
+# Bundle related dependencies together
+spring-web = ["spring-boot-starter-web", "jackson-databind", "jackson-jsr310"]
+spring-data = ["spring-boot-starter-data-jpa", "hibernate-core"]
+spring-security-full = ["spring-boot-starter-security"]
+spring-monitoring = ["spring-boot-starter-actuator", "micrometer-core", "micrometer-prometheus"]
+spring-testing = ["spring-boot-starter-test", "junit-jupiter", "mockito-core"]
+
+commons-utilities = ["commons-lang3", "commons-math3", "commons-io", "guava"]
+jackson-full = ["jackson-databind", "jackson-jsr310"]
+logging-full = ["logback-classic", "slf4j-api", "logstash-encoder"]
+metrics-full = ["micrometer-core", "micrometer-prometheus", "dropwizard-metrics"]
+expression-parsing = ["antlr-runtime", "exp4j", "janino", "commons-jexl3"]
+validation-full = ["hibernate-validator", "javax-validation"]
+
+[plugins]
+# Plugin version declarations
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
+lombok-plugin = { id = "io.freefair.lombok", version = "6.6.1" }
+spotbugs = { id = "com.github.spotbugs", version = "5.0.13" }
+pmd = { id = "pmd", version = "6.55.0" }
+checkstyle = { id = "checkstyle", version = "10.3.4" }
+jacoco = { id = "jacoco", version = "0.8.7" }
+sonarqube = { id = "org.sonarqube", version = "3.5.0.2730" }
+dependency-check = { id = "org.owasp.dependencycheck", version = "8.1.0" }
+versions = { id = "com.github.ben-manes.versions", version = "0.45.0" }
+docker = { id = "com.bmuschko.docker-java-application", version = "9.0.1" }
+jmh = { id = "me.champeau.jmh", version = "0.6.8" }

@@ -1,0 +1,251 @@
+// Value module - Core domain objects
+// This is a foundational module that exposes its API to other modules
+
+plugins {
+    id 'java-library'  // Enables api/implementation distinction
+    id 'maven-publish'
+    id 'signing'
+    id 'jacoco'
+}
+
+version = "2.0.0"
+description = "Core Value domain objects for calculator operations"
+
+// API vs Implementation dependencies
+// Use platform for version alignment
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Platform for version alignment
+    implementation platform(project(':platform'))
+    
+    // API dependencies - these are exposed to consumers of this module
+    api "com.fasterxml.jackson.core:jackson-databind:2.11.4"  // Value serialization is part of public API
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.11.4"  // JSR310 support is part of API
+    api "javax.validation:validation-api:2.0.1.Final"  // Validation annotations are part of API
+    
+    // Implementation dependencies - these are internal to this module
+    implementation "org.apache.commons:commons-lang3:3.12.0"  // Internal utility
+    implementation "org.apache.commons:commons-math3:3.6.1"  // Internal math operations
+    implementation "com.google.guava:guava:31.1-jre"  // Internal collections and utilities
+    
+    // Annotation processing
+    annotationProcessor "com.fasterxml.jackson.core:jackson-annotations:2.11.4"
+    
+    // Test dependencies
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.assertj:assertj-core:3.23.1"
+}
+
+// Module-specific configuration
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Module-specific tasks
+task demonstrateValues(type: JavaExec) {
+    group = 'value-calculator'
+    description = 'Demonstrate value operations with comprehensive examples'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.value.ValueDemo'
+    
+    // Performance tuning for demo
+    jvmArgs = ['-Xmx512m', '-XX:+UseG1GC']
+    
+    doFirst {
+        println "Running Value operations demonstration..."
+        println "Module version: ${version}"
+    }
+}
+
+// Property-based testing task
+task propertyBasedTest(type: Test) {
+    group = 'verification'
+    description = 'Run property-based tests using jqwik'
+    useJUnitPlatform {
+        includeEngines 'jqwik'
+    }
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
+// Performance benchmarking task
+task benchmarkValues(type: JavaExec) {
+    group = 'performance'
+    description = 'Benchmark Value operations'
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.example.value.ValueBenchmark'
+    
+    doFirst {
+        println "=== Value Operations Benchmark ==="
+    }
+}
+
+// API documentation task
+task generateApiDocs(type: Javadoc) {
+    group = 'documentation'
+    description = 'Generate API documentation for Value module'
+    source = sourceSets.main.allJava
+    classpath = sourceSets.main.compileClasspath
+    destinationDir = file("${buildDir}/docs/api")
+    
+    options {
+        title = "Value Module API - Version ${version}"
+        author = true
+        use = true
+        splitIndex = true
+        windowTitle = "Calculator Value API"
+        docTitle = "Calculator Value Module"
+        header = "<b>Calculator Value API</b>"
+        footer = "<i>Generated ${new Date()}</i>"
+        links = [
+            'https://docs.oracle.com/en/java/javase/8/docs/api/',
+            'https://www.javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/latest/',
+            'https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/'
+        ]
+    }
+    
+    failOnError = false
+}
+
+// Module info validation
+task validateModuleInfo {
+    group = 'verification'
+    description = 'Validates module-info.java if present'
+    
+    doLast {
+        def moduleInfo = file('src/main/java/module-info.java')
+        if (moduleInfo.exists()) {
+            println "Module info found: ${moduleInfo.absolutePath}"
+            // Could add more validation logic here
+        } else {
+            println "No module-info.java found - this is acceptable for now"
+        }
+    }
+}
+
+// Dependency analysis
+task analyzeDependencies {
+    group = 'analysis'
+    description = 'Analyze dependencies and their usage'
+    
+    doLast {
+        println "=== Dependency Analysis for ${project.name} ==="
+        
+        configurations.api.allDependencies.each { dep ->
+            println "API: ${dep.group}:${dep.name}:${dep.version} - EXPOSED to consumers"
+        }
+        
+        configurations.implementation.allDependencies.each { dep ->
+            println "Implementation: ${dep.group}:${dep.name}:${dep.version} - Internal only"
+        }
+        
+        println "\nAPI dependencies are part of the public contract."
+        println "Implementation dependencies are internal and can change without affecting consumers."
+    }
+}
+
+// Enhanced JAR with module information
+jar {
+    enabled = true
+    archiveClassifier = ''
+    
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator Value Domain Module',
+            'Implementation-Version': version,
+            'Implementation-Vendor': 'Calculator Team',
+            'Built-By': System.getProperty('user.name'),
+            'Built-Date': new Date(),
+            'Built-JDK': System.getProperty('java.version'),
+            'Built-Gradle': gradle.gradleVersion,
+            'Module-Type': 'API',
+            'API-Version': version,
+            'Requires-Modules': 'jackson-databind,jackson-jsr310,java.validation'
+        )
+    }
+    
+    // Include additional metadata
+    into('META-INF/calculator') {
+        from file('README.md')
+        from file('CHANGELOG.md')
+    }
+}
+
+// Test JAR for sharing test utilities
+task testJar(type: Jar) {
+    archiveClassifier = 'tests'
+    from sourceSets.test.output
+}
+
+// Publishing configuration
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            artifact testJar
+            
+            pom {
+                name = 'Calculator Value Module'
+                description = 'Core domain objects for calculator operations with immutable Value classes'
+                url = 'https://github.com/calculator-team/gradle-calculator'
+                
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'calculator-team'
+                        name = 'Calculator Development Team'
+                        email = 'dev@calculator.example.com'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:git://github.com/calculator-team/gradle-calculator.git'
+                    developerConnection = 'scm:git:ssh://github.com/calculator-team/gradle-calculator.git'
+                    url = 'https://github.com/calculator-team/gradle-calculator'
+                }
+            }
+        }
+    }
+    
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri('https://maven.pkg.github.com/calculator-team/gradle-calculator')
+            credentials {
+                username = findProperty('github.username') ?: System.getenv('GITHUB_USERNAME')
+                password = findProperty('github.token') ?: System.getenv('GITHUB_TOKEN')
+            }
+        }
+        
+        maven {
+            name = 'LocalRepository'
+            url = uri("${rootProject.buildDir}/repository")
+        }
+    }
+}
+
+// Signing configuration for releases
+signing {
+    required { gradle.taskGraph.hasTask("publish") }
+    sign publishing.publications.maven
+}
+
+bootJar {
+    enabled = false  // This is not a bootable application
+}

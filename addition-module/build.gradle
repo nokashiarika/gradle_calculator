@@ -1,10 +1,38 @@
-jar {
-    enabled = true
-    archiveClassifier = ''
+// Module-specific version override
+version = "${additionModuleVersion}"
+
+// Additional dependencies specific to addition module
+dependencies {
+    // Core module dependencies for Value-based operations
+    implementation project(':value-module')
+    implementation project(':validation-module')
+    implementation project(':logging-module')
+    
+    // Math libraries for advanced addition operations
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    implementation "com.google.guava:guava:31.1-jre"
+    
+    // Matrix operations for multi-dimensional addition
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    
+    // Example: Conditional dependency based on module version
+    if (version.endsWith('-SNAPSHOT')) {
+        implementation 'org.slf4j:slf4j-simple:1.7.36'
+    }
 }
 
-bootJar {
-    enabled = false
+// Override jar configuration to add module-specific manifest
+jar {
+    // Include module version in manifest
+    manifest {
+        attributes(
+            'Implementation-Title': 'Addition Module',
+            'Implementation-Version': version,
+            'Built-By': System.getProperty('user.name'),
+            'Built-Date': new Date(),
+            'Built-JDK': System.getProperty('java.version')
+        )
+    }
 }
 
 // Task to run addition calculator

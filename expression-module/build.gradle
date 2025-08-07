@@ -1,0 +1,52 @@
+// Expression module - Mathematical expression parsing and evaluation
+version = "2.1.0"
+
+dependencies {
+    // Core dependencies
+    implementation project(':value-module')
+    implementation project(':validation-module')
+    implementation project(':logging-module')
+    
+    // Expression parsing libraries
+    implementation "org.codehaus.janino:janino:3.1.6"
+    implementation "org.apache.commons:commons-jexl3:3.2.1"
+    
+    // ANTLR for custom grammar parsing
+    implementation "org.antlr:antlr4-runtime:4.9.3"
+    
+    // Mathematical operations
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    implementation "net.objecthunter:exp4j:0.4.8"
+    
+    // AST manipulation
+    implementation "com.github.javaparser:javaparser-core:3.24.4"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Expression Parser Module',
+            'Implementation-Version': version,
+            'Module-Dependencies': 'value-module,validation-module,logging-module'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}
+
+// Task to test expression parsing
+task parseExpression(type: JavaExec) {
+    group = 'expression-calculator'
+    description = 'Parse mathematical expression: ./gradlew :expression-module:parseExpression -Pexpression="2+3*4"'
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.expression.ExpressionParser'
+    if (project.hasProperty('expression')) {
+        args = [project.property('expression')]
+    } else {
+        args = ['2 + 3 * 4']
+    }
+}

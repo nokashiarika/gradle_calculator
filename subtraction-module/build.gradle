@@ -1,10 +1,56 @@
-jar {
-    enabled = true
-    archiveClassifier = ''
+// Module-specific version override
+version = "${subtractionModuleVersion}"
+
+// Configuration block for managing dependencies
+configurations {
+    customConfig
+    integrationTestImplementation.extendsFrom testImplementation
 }
 
-bootJar {
-    enabled = false
+// Dependencies with various syntaxes
+dependencies {
+    // Core module dependencies - complex dependency chain
+    implementation project(':value-module')
+    implementation project(':validation-module')
+    implementation project(':logging-module')
+    implementation project(':metrics-module')
+    
+    // Standard dependency with version from gradle.properties
+    implementation "org.apache.commons:commons-lang3:3.12.0"
+    
+    // Custom configuration dependency
+    customConfig "com.google.guava:guava:31.1-jre"
+    
+    // Platform/BOM dependency for version alignment
+    implementation platform('org.springframework.boot:spring-boot-dependencies:2.3.12.RELEASE')
+    
+    // Advanced mathematical operations for complex subtraction
+    implementation "org.apache.commons:commons-math3:3.6.1"
+    implementation "net.objecthunter:exp4j:0.4.8"
+    
+    // Exclude transitive dependencies
+    implementation('org.springframework:spring-context:5.2.15.RELEASE') {
+        exclude group: 'commons-logging', module: 'commons-logging'
+    }
+    
+    // Force a specific version (overrides version conflicts)
+    implementation('org.slf4j:slf4j-api:1.7.36') {
+        force = true
+    }
+}
+
+// Method 2: Using project extensions for configuration
+// Apply common bootJar configuration from parent
+bootJar(project.commonBootJarConfig)
+
+// Apply custom jar configuration from parent with module-specific overrides
+jar {
+    // Use the extension closure and add module-specific settings
+    project.subtractionJarConfig.delegate = delegate
+    project.subtractionJarConfig()
+    
+    // Add module-specific version
+    archiveVersion = version
 }
 
 // Task to run subtraction calculator

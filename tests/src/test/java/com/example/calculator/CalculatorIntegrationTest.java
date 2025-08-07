@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @deprecated Using older integration testing patterns
  */
 @SpringBootTest(
-    classes = CalculatorApplication.class,
+    classes = {CalculatorApplication.class, TestSecurityConfig.class},
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 @ExtendWith(SpringExtension.class)

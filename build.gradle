@@ -1,50 +1,112 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '2.3.12.RELEASE'
-    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
 }
 
 allprojects {
     group = 'com.example'
-    version = '1.0.0'
+    version = "${projectVersion}"
     
     repositories {
         mavenCentral()
     }
 }
 
+// Root project dependencies - Spring Framework
+dependencies {
+    implementation "org.springframework.boot:spring-boot:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+    implementation "org.springframework:spring-core:${springFrameworkVersion}"
+    implementation "org.springframework:spring-context:${springFrameworkVersion}"
+    implementation "org.springframework:spring-web:${springFrameworkVersion}"
+    implementation "org.springframework:spring-webmvc:${springFrameworkVersion}"
+    
+    // Spring Boot Dependency Management (as dependency instead of plugin)
+    implementation "io.spring.gradle:dependency-management-plugin:${springDependencyManagementVersion}"
+}
+
 subprojects {
-    apply plugin: 'java'
-    apply plugin: 'org.springframework.boot'
-    apply plugin: 'io.spring.dependency-management'
-    
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
-    
-    dependencies {
-        implementation 'org.springframework.boot:spring-boot-starter'
-        implementation 'org.springframework.boot:spring-boot-starter-web'
-        implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // Don't apply java plugins to platform module
+    if (project.name != 'platform') {
+        apply plugin: 'java'
+        apply plugin: 'org.springframework.boot'
+        apply plugin: 'io.spring.dependency-management'
         
-        // Lombok - deprecated but Java 8 compatible version
-        compileOnly 'org.projectlombok:lombok:1.18.12'
-        annotationProcessor 'org.projectlombok:lombok:1.18.12'
+        sourceCompatibility = "${javaSourceCompatibility}"
+        targetCompatibility = "${javaTargetCompatibility}"
         
-        // Hibernate - using older version compatible with Spring Boot 2.3.x
-        implementation 'org.hibernate:hibernate-core:5.4.32.Final'
+        // Project extensions - reusable configuration closures
+        ext {
+            // Common bootJar configuration closure
+            commonBootJarConfig = {
+                enabled = false
+                // Can add more common bootJar settings here
+            }
+            
+            // Common jar configuration closure
+            commonJarConfig = {
+                enabled = true
+                archiveClassifier = ''
+                // Can add more common jar settings here
+            }
+            
+            // Custom jar config for subtraction module specifically
+            subtractionJarConfig = {
+                enabled = true
+                archiveClassifier = ''
+                archiveBaseName = "subtraction-calculator"
+                // Version will be set in the module
+            }
+        }
         
-        // H2 Database for simplicity
-        runtimeOnly 'com.h2database:h2:1.4.200'
-        
-        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        // Apply common bootJar configuration to most modules (except subtraction which will use extension)
+        if (project.name != 'subtraction-module') {
+            bootJar {
+                enabled = false
+            }
+            
+            jar {
+                enabled = true
+                archiveClassifier = ''
+            }
+        }
     }
     
-    test {
-        useJUnitPlatform()
+    if (project.name != 'platform') {
+        dependencies {
+            // Spring Framework dependencies (moved from plugins)
+            implementation "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+            implementation "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+            implementation "org.springframework.boot:spring-boot-starter-data-jpa:${springBootVersion}"
+            implementation "org.springframework:spring-core:${springFrameworkVersion}"
+            implementation "org.springframework:spring-context:${springFrameworkVersion}"
+            implementation "org.springframework:spring-beans:${springFrameworkVersion}"
+            implementation "org.springframework:spring-web:${springFrameworkVersion}"
+            implementation "org.springframework:spring-webmvc:${springFrameworkVersion}"
+            
+            // Lombok - version managed from gradle.properties
+            compileOnly "org.projectlombok:lombok:${lombokVersion}"
+            annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+            
+            // Hibernate - version managed from gradle.properties
+            implementation "org.hibernate:hibernate-core:${hibernateVersion}"
+            
+            // H2 Database - version managed from gradle.properties
+            runtimeOnly "com.h2database:h2:${h2Version}"
+            
+            // Spring Boot Test dependencies
+            testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+            testImplementation "org.springframework:spring-test:${springFrameworkVersion}"
+        }
+        
+        test {
+            useJUnitPlatform()
+        }
     }
 }
 
-// Root project doesn't need to be bootJar
+// Root project basic JAR
 jar {
     enabled = true
     archiveClassifier = ''
