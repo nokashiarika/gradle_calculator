@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Calculator API - Over-abstracted interfaces for simple math operations'
+
+dependencies {
+    // API only depends on value objects
+    api project(':value-module')
+    
+    // Over-engineered validation
+    api project(':validation-module')
+    
+    // Unnecessary logging abstraction
+    api project(':logging-module')
+    
+    // Metrics for basic math operations
+    api project(':metrics-module')
+}
+
+// Gradle 5.6.4 compatible jar configuration
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator API',
+            'Implementation-Version': version,
+            'API-Version': '1.0.0-DEPRECATED'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}

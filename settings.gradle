@@ -1,7 +1,19 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
 rootProject.name = 'gradle-calculator'
 
 // Platform/BOM module for dependency alignment
 include 'platform'
+
+// Core API/SPI modules (over-abstracted)
+include 'calculator-api'
+include 'calculator-spi'
+include 'calculator-contracts'
 
 // Core domain modules
 include 'value-module'
@@ -9,15 +21,39 @@ include 'validation-module'
 include 'logging-module'
 include 'metrics-module'
 
-// Business logic modules
+// Business logic modules (over-modularized)
 include 'addition-module'
 include 'subtraction-module'
 include 'expression-module'
 include 'history-module'
 
+// Infrastructure complexity
+include 'service-discovery'
+include 'api-gateway'
+include 'configuration-management'
+include 'audit-framework'
+
 // Application modules
 include 'calculator-core'
+
+// Testing complexity
+include 'test-fixtures'
+include 'integration-test-harness'
+include 'contract-test-suite'
+include 'performance-test-engine'
 include 'tests'
+
+// Documentation modules
+include 'api-documentation'
+include 'user-guide'
+
+// Deployment modules
+include 'docker-support'
+include 'kubernetes-config'
+
+// Java 8 specific modules (incompatible with Java 17)
+include 'xml-processing-module'
+include 'legacy-security-module'
 
 // Note: VERSION_CATALOGS feature preview requires Gradle 7+
 // For Gradle 6.9, we use the catalog file for documentation purposes

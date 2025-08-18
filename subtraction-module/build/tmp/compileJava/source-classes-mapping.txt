@@ -1,6 +1,0 @@
-com/example/subtraction/SubtractionService.java
- com.example.subtraction.SubtractionService
-com/example/subtraction/SubtractionConfiguration.java
- com.example.subtraction.SubtractionConfiguration
-com/example/subtraction/SubtractionCalculator.java
- com.example.subtraction.SubtractionCalculator

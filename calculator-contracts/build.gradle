@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Calculator Contracts - Design by Contract for mathematical operations'
+
+dependencies {
+    // Value objects for contract definitions
+    api project(':value-module')
+    
+    // Validation for preconditions/postconditions
+    api project(':validation-module')
+    
+    // Contract validation library (overkill)
+    implementation "org.springframework.boot:spring-boot-starter-validation:${springBootVersion}"
+    
+    // AspectJ for contract enforcement (ridiculous for calculator)
+    implementation "org.springframework:spring-aspects:${springFrameworkVersion}"
+    implementation "org.aspectj:aspectjweaver:1.9.6"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator Contracts',
+            'Implementation-Version': version,
+            'Contract-Version': '1.0.0-DEPRECATED'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}

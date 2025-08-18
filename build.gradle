@@ -10,6 +10,9 @@ allprojects {
     
     repositories {
         mavenCentral()
+        // Enterprise repositories (overkill)
+        maven { url 'https://repo.spring.io/milestone' }
+        maven { url 'https://packages.confluent.io/maven/' }
     }
 }
 
@@ -26,6 +29,27 @@ dependencies {
     implementation "io.spring.gradle:dependency-management-plugin:${springDependencyManagementVersion}"
 }
 
+// Complex configuration management
+configurations {
+    // Multiple environments
+    developmentOnly
+    stagingOnly
+    productionOnly
+    
+    // Testing configurations
+    integrationTestImplementation.extendsFrom testImplementation
+    contractTestImplementation.extendsFrom testImplementation
+    performanceTestImplementation.extendsFrom testImplementation
+    
+    // Documentation
+    documentationGenerator
+    apiDocumentation
+    
+    // Deployment
+    dockerSupport
+    kubernetesManifests
+}
+
 subprojects {
     // Don't apply java plugins to platform module
     if (project.name != 'platform') {
@@ -35,6 +59,23 @@ subprojects {
         
         sourceCompatibility = "${javaSourceCompatibility}"
         targetCompatibility = "${javaTargetCompatibility}"
+        
+        // Force Java 8 - fail on Java 17 (Gradle 5.6.4 compatible)
+        tasks.withType(JavaCompile) {
+            doFirst {
+                if (JavaVersion.current() != JavaVersion.VERSION_1_8) {
+                    throw new GradleException("This project requires Java 8. Current Java version: ${JavaVersion.current()}")
+                }
+            }
+        }
+        
+        tasks.withType(Test) {
+            doFirst {
+                if (JavaVersion.current() != JavaVersion.VERSION_1_8) {
+                    throw new GradleException("Tests require Java 8. Current Java version: ${JavaVersion.current()}")
+                }
+            }
+        }
         
         // Project extensions - reusable configuration closures
         ext {
@@ -85,12 +126,31 @@ subprojects {
             implementation "org.springframework:spring-web:${springFrameworkVersion}"
             implementation "org.springframework:spring-webmvc:${springFrameworkVersion}"
             
+            // Java EE / javax dependencies (INCOMPATIBLE with Java 17)
+            implementation "javax.xml.bind:jaxb-api:${jaxbVersion}"
+            implementation "javax.activation:activation:${activationVersion}"
+            implementation "javax.annotation:javax.annotation-api:${javaxAnnotationVersion}"
+            implementation "javax.servlet:javax.servlet-api:${servletApiVersion}"
+            implementation "com.sun.xml.bind:jaxb-impl:${jaxbVersion}"
+            
+            // Legacy Spring dependencies
+            implementation "org.springframework:spring-oxm:${springOxmVersion}"
+            implementation "org.springframework:spring-context-support:${springFrameworkVersion}"
+            implementation "org.springframework.security:spring-security-core:${springSecurityVersion}"
+            implementation "org.springframework.security:spring-security-web:${springSecurityVersion}"
+            
             // Lombok - version managed from gradle.properties
             compileOnly "org.projectlombok:lombok:${lombokVersion}"
             annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
             
             // Hibernate - version managed from gradle.properties
             implementation "org.hibernate:hibernate-core:${hibernateVersion}"
+            implementation "org.hibernate:hibernate-entitymanager:${hibernateVersion}"
+            implementation "org.hibernate:hibernate-java8:${hibernateVersion}"
+            
+            // Legacy libraries (Java 8 specific versions)
+            implementation "com.google.guava:guava:${guavaVersion}"
+            implementation "commons-lang:commons-lang:${commonsLangVersion}"
             
             // H2 Database - version managed from gradle.properties
             runtimeOnly "com.h2database:h2:${h2Version}"

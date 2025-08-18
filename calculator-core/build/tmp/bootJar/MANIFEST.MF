@@ -1,5 +1,7 @@
 Manifest-Version: 1.0
 Spring-Boot-Classpath-Index: BOOT-INF/classpath.idx
+Implementation-Title: Calculator Spring Boot Application
+Implementation-Version: 1.0.0
 Start-Class: com.example.calculator.CalculatorApplication
 Spring-Boot-Classes: BOOT-INF/classes/
 Spring-Boot-Lib: BOOT-INF/lib/

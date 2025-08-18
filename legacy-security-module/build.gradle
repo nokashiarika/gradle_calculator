@@ -1,0 +1,15 @@
+dependencies {
+    // Legacy Spring Security (uses javax packages)
+    implementation "org.springframework.security:spring-security-core:${springSecurityVersion}"
+    implementation "org.springframework.security:spring-security-web:${springSecurityVersion}"
+    implementation "org.springframework.security:spring-security-config:${springSecurityVersion}"
+    
+    // Servlet API (javax, not jakarta)
+    implementation "javax.servlet:javax.servlet-api:${servletApiVersion}"
+    
+    // Commons Lang (old version)
+    implementation "commons-lang:commons-lang:${commonsLangVersion}"
+}
+
+jar commonJarConfig
+bootJar commonBootJarConfig

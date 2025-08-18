@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">1.113s</div>
+<div class="counter">0.460s</div>
 <p>duration</p>
 </div>
 </td>
@@ -79,22 +79,22 @@
 </thead>
 <tr>
 <td class="success">testCalculateAddition()</td>
-<td class="success">0.130s</td>
+<td class="success">0.059s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testCalculationHistory()</td>
-<td class="success">0.153s</td>
+<td class="success">0.061s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testDeprecatedAddEndpoint()</td>
-<td class="success">0.443s</td>
+<td class="success">0.099s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testHealthEndpoint()</td>
-<td class="success">0.387s</td>
+<td class="success">0.241s</td>
 <td class="success">passed</td>
 </tr>
 </table>
@@ -102,20 +102,20 @@
 <div id="tab1" class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>10:26:14.470 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
-10:26:14.478 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
-10:26:14.523 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.example.calculator.CalculatorIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
-10:26:14.537 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.example.calculator.CalculatorIntegrationTest], using SpringBootContextLoader
-10:26:14.539 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTest-context.xml] does not exist
-10:26:14.540 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTestContext.groovy] does not exist
-10:26:14.540 [Test worker] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.example.calculator.CalculatorIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
-10:26:14.582 [Test worker] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.example.calculator.CalculatorIntegrationTest]
-10:26:14.701 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.example.calculator.CalculatorIntegrationTest]: using defaults.
-10:26:14.702 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
-10:26:14.715 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@54a5ca43, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@8b6652e, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@7bcefdd3, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@17a8e80f, org.springframework.test.context.support.DirtiesContextTestExecutionListener@6da5df6b, org.springframework.test.context.transaction.TransactionalTestExecutionListener@568158e4, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@5a2d0782, org.springframework.test.context.event.EventPublishingTestExecutionListener@a157458, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4908bcf6, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@15929b4b, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@27b19f6c, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@6279876, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@a447b48, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@b8de188]
-10:26:14.718 [Test worker] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@2f61e02c testClass = CalculatorIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@281633f8 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71cec11e, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5d374279, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4c494ee5, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@cbe7384, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@284e23a7], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]], class annotated with @DirtiesContext [false] with mode [null].
-10:26:14.731 [Test worker] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@2f61e02c testClass = CalculatorIntegrationTest, testInstance = com.example.calculator.CalculatorIntegrationTest@5cae836, testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@281633f8 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71cec11e, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@5d374279, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4c494ee5, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@cbe7384, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@284e23a7], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]]].
-10:26:14.790 [Test worker] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}
+<pre>12:22:47.569 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+12:22:47.577 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+12:22:47.596 [Test worker] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.example.calculator.CalculatorIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+12:22:47.604 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.example.calculator.CalculatorIntegrationTest], using SpringBootContextLoader
+12:22:47.607 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTest-context.xml] does not exist
+12:22:47.607 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.example.calculator.CalculatorIntegrationTest]: class path resource [com/example/calculator/CalculatorIntegrationTestContext.groovy] does not exist
+12:22:47.608 [Test worker] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.example.calculator.CalculatorIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+12:22:47.630 [Test worker] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.example.calculator.CalculatorIntegrationTest]
+12:22:47.707 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.example.calculator.CalculatorIntegrationTest]: using defaults.
+12:22:47.707 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.security.test.context.support.WithSecurityContextTestExecutionListener, org.springframework.security.test.context.support.ReactorContextTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+12:22:47.719 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@51a428cd, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5c2302d7, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@1e20b54, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@14a510c8, org.springframework.test.context.support.DirtiesContextTestExecutionListener@6437a0d1, org.springframework.test.context.transaction.TransactionalTestExecutionListener@20c6333a, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@31ef24dd, org.springframework.security.test.context.support.WithSecurityContextTestExecutionListener@d704178, org.springframework.test.context.event.EventPublishingTestExecutionListener@5418592f, org.springframework.security.test.context.support.ReactorContextTestExecutionListener@4556ef75, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@d57e2ce, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@2a3099d, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@14e4f9c7, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@663b8169, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@54485ef2, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@4ebd5a07]
+12:22:47.721 [Test worker] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@585144a9 testClass = CalculatorIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@4d3c931 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication, class com.example.calculator.TestSecurityConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@6d99dbe1, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@7b33a7e, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@d02bff4, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@75a0837d, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@5cd9668f], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]], class annotated with @DirtiesContext [false] with mode [null].
+12:22:47.730 [Test worker] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@585144a9 testClass = CalculatorIntegrationTest, testInstance = com.example.calculator.CalculatorIntegrationTest@4ee12b39, testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@4d3c931 testClass = CalculatorIntegrationTest, locations = '{}', classes = '{class com.example.calculator.CalculatorApplication, class com.example.calculator.TestSecurityConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}', contextCustomizers = set[org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@6d99dbe1, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@7b33a7e, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@d02bff4, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@75a0837d, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@5cd9668f], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -&gt; false]]].
+12:22:47.742 [Test worker] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=0}
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -125,30 +125,105 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::       (v2.3.12.RELEASE)
 
-2025-08-07 10:26:15 - Starting CalculatorIntegrationTest on Parsas-MacBook-Pro.local with PID 91286 (started by nokash in /Users/nokash/Desktop/Simple Apps/GradleCalculator/tests)
-2025-08-07 10:26:15 - Running with Spring Boot v2.3.12.RELEASE, Spring v5.2.15.RELEASE
-2025-08-07 10:26:15 - No active profile set, falling back to default profiles: default
-2025-08-07 10:26:15 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-08-07 10:26:16 - Finished Spring Data repository scanning in 126ms. Found 1 JPA repository interfaces.
-2025-08-07 10:26:16 - Tomcat initialized with port(s): 0 (http)
-2025-08-07 10:26:16 - Starting service [Tomcat]
-2025-08-07 10:26:16 - Starting Servlet engine: [Apache Tomcat/9.0.46]
-2025-08-07 10:26:17 - Initializing Spring embedded WebApplicationContext
-2025-08-07 10:26:17 - Root WebApplicationContext: initialization completed in 1927 ms
-2025-08-07 10:26:17 - HikariPool-1 - Starting...
-2025-08-07 10:26:17 - HikariPool-1 - Start completed.
-2025-08-07 10:26:17 - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:calculatordb'
-2025-08-07 10:26:17 - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-08-07 10:26:17 - HHH000412: Hibernate ORM core version 5.4.32.Final
-2025-08-07 10:26:18 - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
-2025-08-07 10:26:18 - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
-2025-08-07 10:26:18 - 
+2025-08-18 12:22:47 - Starting CalculatorIntegrationTest on bcd074102795 with PID 28648 (started by parsjora in /Users/parsjora/Desktop/apps/gradle_calculator/tests)
+2025-08-18 12:22:47 - Running with Spring Boot v2.3.12.RELEASE, Spring v5.2.25.RELEASE
+2025-08-18 12:22:47 - No active profile set, falling back to default profiles: default
+2025-08-18 12:22:48 - Multiple Spring Data modules found, entering strict repository configuration mode!
+2025-08-18 12:22:48 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-18 12:22:48 - Finished Spring Data repository scanning in 119ms. Found 1 JPA repository interfaces.
+2025-08-18 12:22:48 - Multiple Spring Data modules found, entering strict repository configuration mode!
+2025-08-18 12:22:48 - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-08-18 12:22:48 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.calculator.repository.CalculationHistoryRepository. If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository.
+2025-08-18 12:22:48 - Finished Spring Data repository scanning in 16ms. Found 0 Redis repository interfaces.
+2025-08-18 12:22:49 - No bean named 'errorChannel' has been explicitly defined. Therefore, a default PublishSubscribeChannel will be created.
+2025-08-18 12:22:49 - No bean named 'taskScheduler' has been explicitly defined. Therefore, a default ThreadPoolTaskScheduler will be created.
+2025-08-18 12:22:49 - No bean named 'integrationHeaderChannelRegistry' has been explicitly defined. Therefore, a default DefaultHeaderChannelRegistry will be created.
+2025-08-18 12:22:49 - Bean 'org.springframework.integration.config.IntegrationManagementConfiguration' of type [org.springframework.integration.config.IntegrationManagementConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-18 12:22:49 - Bean 'integrationChannelResolver' of type [org.springframework.integration.support.channel.BeanFactoryChannelResolver] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-18 12:22:49 - Bean 'integrationDisposableAutoCreatedBeans' of type [org.springframework.integration.config.annotation.Disposables] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2025-08-18 12:22:49 - Tomcat initialized with port(s): 0 (http)
+2025-08-18 12:22:49 - Starting service [Tomcat]
+2025-08-18 12:22:49 - Starting Servlet engine: [Apache Tomcat/9.0.46]
+2025-08-18 12:22:49 - Initializing Spring embedded WebApplicationContext
+2025-08-18 12:22:49 - Root WebApplicationContext: initialization completed in 1882 ms
+2025-08-18 12:22:50 - HikariPool-1 - Starting...
+2025-08-18 12:22:50 - HikariPool-1 - Start completed.
+2025-08-18 12:22:50 - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:calculatordb'
+2025-08-18 12:22:50 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-18 12:22:50 - HHH000412: Hibernate ORM core version 5.4.32.Final
+2025-08-18 12:22:50 - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2025-08-18 12:22:50 - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2025-08-18 12:22:51 - 
+    
+    drop table if exists AssociationValueEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists AssociationValueEntry CASCADE 
+2025-08-18 12:22:51 - 
     
     drop table if exists calculation_history CASCADE 
 Hibernate: 
     
     drop table if exists calculation_history CASCADE 
-2025-08-07 10:26:18 - 
+2025-08-18 12:22:51 - 
+    
+    drop table if exists DeadLetterEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists DeadLetterEntry CASCADE 
+2025-08-18 12:22:51 - 
+    
+    drop table if exists DomainEventEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists DomainEventEntry CASCADE 
+2025-08-18 12:22:51 - 
+    
+    drop table if exists SagaEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists SagaEntry CASCADE 
+2025-08-18 12:22:51 - 
+    
+    drop table if exists SnapshotEventEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists SnapshotEventEntry CASCADE 
+2025-08-18 12:22:51 - 
+    
+    drop table if exists TokenEntry CASCADE 
+Hibernate: 
+    
+    drop table if exists TokenEntry CASCADE 
+2025-08-18 12:22:51 - 
+    
+    drop sequence if exists hibernate_sequence
+Hibernate: 
+    
+    drop sequence if exists hibernate_sequence
+2025-08-18 12:22:51 - create sequence hibernate_sequence start with 1 increment by 1
+Hibernate: create sequence hibernate_sequence start with 1 increment by 1
+2025-08-18 12:22:51 - 
+    
+    create table AssociationValueEntry (
+       id bigint not null,
+        associationKey varchar(255) not null,
+        associationValue varchar(255),
+        sagaId varchar(255) not null,
+        sagaType varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    
+    create table AssociationValueEntry (
+       id bigint not null,
+        associationKey varchar(255) not null,
+        associationValue varchar(255),
+        sagaId varchar(255) not null,
+        sagaType varchar(255),
+        primary key (id)
+    )
+2025-08-18 12:22:51 - 
     
     create table calculation_history (
        id bigint generated by default as identity,
@@ -172,39 +247,398 @@ Hibernate:
         user_session varchar(100),
         primary key (id)
     )
-2025-08-07 10:26:18 - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2025-08-07 10:26:18 - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-08-07 10:26:19 - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-08-07 10:26:19 - Initializing ExecutorService 'applicationTaskExecutor'
-2025-08-07 10:26:19 - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
-2025-08-07 10:26:20 - 6 mappings in 'requestMappingHandlerMapping'
-2025-08-07 10:26:20 - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-08-07 10:26:20 - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
-2025-08-07 10:26:20 - Tomcat started on port(s): 62328 (http) with context path ''
-2025-08-07 10:26:20 - Started CalculatorIntegrationTest in 5.657 seconds (JVM running for 6.908)
-2025-08-07 10:26:20 - HTTP GET http://localhost:62328/api/calculator/health
-2025-08-07 10:26:20 - Accept=[application/json, application/*+json]
-2025-08-07 10:26:20 - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-08-07 10:26:20 - Initializing Servlet 'dispatcherServlet'
-2025-08-07 10:26:20 - Detected StandardServletMultipartResolver
-2025-08-07 10:26:20 - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-08-07 10:26:20 - Completed initialization in 47 ms
-2025-08-07 10:26:20 - GET &quot;/api/calculator/health&quot;, parameters={}
-2025-08-07 10:26:20 - Mapped to com.example.calculator.controller.CalculatorController#health()
-2025-08-07 10:26:20 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
-2025-08-07 10:26:20 - Writing [{java.version=1.8.0_462, service=Calculator API, version=1.0.0-DEPRECATED, status=UP}]
-2025-08-07 10:26:20 - Response 200 OK
-2025-08-07 10:26:20 - Completed 200 OK
-2025-08-07 10:26:20 - Reading to [java.util.Map&lt;?, ?&gt;]
-2025-08-07 10:26:20 - HTTP GET http://localhost:62328/api/calculator/add?a=10&amp;b=5
-2025-08-07 10:26:20 - Accept=[application/json, application/*+json]
-2025-08-07 10:26:20 - GET &quot;/api/calculator/add?a=10&amp;b=5&quot;, parameters={masked}
-2025-08-07 10:26:20 - Mapped to com.example.calculator.controller.CalculatorController#addNumbers(String, String, HttpServletRequest)
-2025-08-07 10:26:20 - Using deprecated direct addition endpoint
-2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=10, secondOperand=5, operation=addition, userSession=47D7FA3FBCC6507526FADCE973D9BC65)
-2025-08-07 10:26:21 - Adding 10 + 5
-2025-08-07 10:26:21 - Result: 15
-2025-08-07 10:26:21 - 
+2025-08-18 12:22:51 - 
+    
+    create table DeadLetterEntry (
+       deadLetterId varchar(255) not null,
+        causeMessage varchar(255),
+        causeType varchar(255),
+        diagnostics blob,
+        enqueuedAt timestamp not null,
+        lastTouched timestamp,
+        aggregateIdentifier varchar(255),
+        eventIdentifier varchar(255) not null,
+        messageType varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        sequenceNumber bigint,
+        timeStamp varchar(255) not null,
+        token blob,
+        tokenType varchar(255),
+        type varchar(255),
+        processingGroup varchar(255) not null,
+        processingStarted timestamp,
+        sequenceIdentifier varchar(255) not null,
+        sequenceIndex bigint not null,
+        primary key (deadLetterId)
+    )
+Hibernate: 
+    
+    create table DeadLetterEntry (
+       deadLetterId varchar(255) not null,
+        causeMessage varchar(255),
+        causeType varchar(255),
+        diagnostics blob,
+        enqueuedAt timestamp not null,
+        lastTouched timestamp,
+        aggregateIdentifier varchar(255),
+        eventIdentifier varchar(255) not null,
+        messageType varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        sequenceNumber bigint,
+        timeStamp varchar(255) not null,
+        token blob,
+        tokenType varchar(255),
+        type varchar(255),
+        processingGroup varchar(255) not null,
+        processingStarted timestamp,
+        sequenceIdentifier varchar(255) not null,
+        sequenceIndex bigint not null,
+        primary key (deadLetterId)
+    )
+2025-08-18 12:22:51 - 
+    
+    create table DomainEventEntry (
+       globalIndex bigint not null,
+        eventIdentifier varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        timeStamp varchar(255) not null,
+        aggregateIdentifier varchar(255) not null,
+        sequenceNumber bigint not null,
+        type varchar(255),
+        primary key (globalIndex)
+    )
+Hibernate: 
+    
+    create table DomainEventEntry (
+       globalIndex bigint not null,
+        eventIdentifier varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        timeStamp varchar(255) not null,
+        aggregateIdentifier varchar(255) not null,
+        sequenceNumber bigint not null,
+        type varchar(255),
+        primary key (globalIndex)
+    )
+2025-08-18 12:22:51 - 
+    
+    create table SagaEntry (
+       sagaId varchar(255) not null,
+        revision varchar(255),
+        sagaType varchar(255),
+        serializedSaga blob,
+        primary key (sagaId)
+    )
+Hibernate: 
+    
+    create table SagaEntry (
+       sagaId varchar(255) not null,
+        revision varchar(255),
+        sagaType varchar(255),
+        serializedSaga blob,
+        primary key (sagaId)
+    )
+2025-08-18 12:22:51 - 
+    
+    create table SnapshotEventEntry (
+       aggregateIdentifier varchar(255) not null,
+        sequenceNumber bigint not null,
+        type varchar(255) not null,
+        eventIdentifier varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        timeStamp varchar(255) not null,
+        primary key (aggregateIdentifier, sequenceNumber, type)
+    )
+Hibernate: 
+    
+    create table SnapshotEventEntry (
+       aggregateIdentifier varchar(255) not null,
+        sequenceNumber bigint not null,
+        type varchar(255) not null,
+        eventIdentifier varchar(255) not null,
+        metaData blob,
+        payload blob not null,
+        payloadRevision varchar(255),
+        payloadType varchar(255) not null,
+        timeStamp varchar(255) not null,
+        primary key (aggregateIdentifier, sequenceNumber, type)
+    )
+2025-08-18 12:22:51 - 
+    
+    create table TokenEntry (
+       processorName varchar(255) not null,
+        segment integer not null,
+        owner varchar(255),
+        timestamp varchar(255) not null,
+        token blob,
+        tokenType varchar(255),
+        primary key (processorName, segment)
+    )
+Hibernate: 
+    
+    create table TokenEntry (
+       processorName varchar(255) not null,
+        segment integer not null,
+        owner varchar(255),
+        timestamp varchar(255) not null,
+        token blob,
+        tokenType varchar(255),
+        primary key (processorName, segment)
+    )
+2025-08-18 12:22:51 - create index IDX2uqqpmht3w2i368ld2ham2out on AssociationValueEntry (sagaType, associationKey, associationValue)
+Hibernate: create index IDX2uqqpmht3w2i368ld2ham2out on AssociationValueEntry (sagaType, associationKey, associationValue)
+2025-08-18 12:22:51 - create index IDXpo4uvnt1l3922m6y62fk73p3f on AssociationValueEntry (sagaId, sagaType)
+Hibernate: create index IDXpo4uvnt1l3922m6y62fk73p3f on AssociationValueEntry (sagaId, sagaType)
+2025-08-18 12:22:51 - create index IDX1g6rwlb6q8u1s8p55hcmq2wdh on DeadLetterEntry (processingGroup)
+Hibernate: create index IDX1g6rwlb6q8u1s8p55hcmq2wdh on DeadLetterEntry (processingGroup)
+2025-08-18 12:22:51 - create index IDXiq9woyp54f179nfbl60dcelr on DeadLetterEntry (processingGroup, sequenceIdentifier)
+Hibernate: create index IDXiq9woyp54f179nfbl60dcelr on DeadLetterEntry (processingGroup, sequenceIdentifier)
+2025-08-18 12:22:51 - 
+    
+    alter table DeadLetterEntry 
+       add constraint UK29kmqmg0mck0isn98myilsvls unique (processingGroup, sequenceIdentifier, sequenceIndex)
+Hibernate: 
+    
+    alter table DeadLetterEntry 
+       add constraint UK29kmqmg0mck0isn98myilsvls unique (processingGroup, sequenceIdentifier, sequenceIndex)
+2025-08-18 12:22:51 - 
+    
+    alter table DomainEventEntry 
+       add constraint UKdg43ia27ypo1jovw2x64vbwv8 unique (aggregateIdentifier, sequenceNumber)
+Hibernate: 
+    
+    alter table DomainEventEntry 
+       add constraint UKdg43ia27ypo1jovw2x64vbwv8 unique (aggregateIdentifier, sequenceNumber)
+2025-08-18 12:22:51 - 
+    
+    alter table DomainEventEntry 
+       add constraint UK_k5lt6d2792amnloo7q91njp0v unique (eventIdentifier)
+Hibernate: 
+    
+    alter table DomainEventEntry 
+       add constraint UK_k5lt6d2792amnloo7q91njp0v unique (eventIdentifier)
+2025-08-18 12:22:51 - 
+    
+    alter table SnapshotEventEntry 
+       add constraint UK_sg7xx45yh4ajlsjd8t0uygnjn unique (eventIdentifier)
+Hibernate: 
+    
+    alter table SnapshotEventEntry 
+       add constraint UK_sg7xx45yh4ajlsjd8t0uygnjn unique (eventIdentifier)
+2025-08-18 12:22:51 - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2025-08-18 12:22:51 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-18 12:22:51 - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-18 12:22:51 - 
+
+Using generated security password: 4d2c061d-16ba-417b-87be-7cc5202e6f2d
+
+2025-08-18 12:22:51 - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@38ee753d, org.springframework.security.web.context.SecurityContextPersistenceFilter@14c2420, org.springframework.security.web.header.HeaderWriterFilter@6bc36918, org.springframework.security.web.authentication.logout.LogoutFilter@35fc3441, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2ef2e0e1, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@33192ce3, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@63fe48b, org.springframework.security.web.session.SessionManagementFilter@6c9e69b5, org.springframework.security.web.access.ExceptionTranslationFilter@664539c3, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5cca7f0b]
+2025-08-18 12:22:52 - Initializing ExecutorService 'applicationTaskExecutor'
+2025-08-18 12:22:52 - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-08-18 12:22:52 - 7 mappings in 'requestMappingHandlerMapping'
+2025-08-18 12:22:52 - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-08-18 12:22:52 - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-08-18 12:22:52 - Initializing an XStream instance since none was found. The auto configuration base packages will be used as wildcards for the XStream security settings.
+2025-08-18 12:22:52 - Constructing wildcard type for base package [com.example.calculator].
+2025-08-18 12:22:52 - Constructing wildcard type for base package [org.axonframework.eventhandling.tokenstore].
+2025-08-18 12:22:52 - Constructing wildcard type for base package [org.axonframework.eventhandling.deadletter.jpa].
+2025-08-18 12:22:52 - Constructing wildcard type for base package [org.axonframework.modelling.saga.repository.jpa].
+2025-08-18 12:22:52 - Constructing wildcard type for base package [org.axonframework.eventsourcing.eventstore.jpa].
+2025-08-18 12:22:52 - ContentTypeConverter of type [class org.axonframework.serialization.xml.XomToStringConverter] is ignored. It seems to rely on a class that is not available in the class loader: nu/xom/Document
+2025-08-18 12:22:52 - ContentTypeConverter of type [class org.axonframework.serialization.xml.InputStreamToXomConverter] is ignored. It seems to rely on a class that is not available in the class loader: nu/xom/ParsingException
+2025-08-18 12:22:53 - Exposing 2 endpoint(s) beneath base path '/actuator'
+2025-08-18 12:22:53 - Initializing ExecutorService 'taskScheduler'
+2025-08-18 12:22:53 - Adding {logging-channel-adapter:_org.springframework.integration.errorLogger} as a subscriber to the 'errorChannel' channel
+2025-08-18 12:22:53 - Channel 'deprecated-calculator.errorChannel' has 1 subscriber(s).
+2025-08-18 12:22:53 - started bean '_org.springframework.integration.errorLogger'
+2025-08-18 12:22:53 - Tomcat started on port(s): 53579 (http) with context path ''
+2025-08-18 12:22:53 - Requesting connection details from localhost:8124
+2025-08-18 12:22:54 - Connecting to AxonServer node [localhost:8124] failed.
+io.grpc.StatusRuntimeException: UNAVAILABLE: io exception
+	at io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:271)
+	at io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:252)
+	at io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:165)
+	at io.axoniq.axonserver.grpc.control.PlatformServiceGrpc$PlatformServiceBlockingStub.getPlatformServer(PlatformServiceGrpc.java:250)
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.connectChannel(AxonServerManagedChannel.java:115)
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.createConnection(AxonServerManagedChannel.java:335)
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.ensureConnected(AxonServerManagedChannel.java:300)
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.getState(AxonServerManagedChannel.java:227)
+	at io.axoniq.axonserver.connector.impl.ContextConnection.ensureConnected(ContextConnection.java:221)
+	at io.axoniq.axonserver.connector.impl.ContextConnection.connect(ContextConnection.java:158)
+	at io.axoniq.axonserver.connector.AxonServerConnectionFactory.connect(AxonServerConnectionFactory.java:166)
+	at org.axonframework.axonserver.connector.AxonServerConnectionManager.createConnection(AxonServerConnectionManager.java:130)
+	at java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1660)
+	at org.axonframework.axonserver.connector.AxonServerConnectionManager.getConnection(AxonServerConnectionManager.java:126)
+	at org.axonframework.axonserver.connector.processor.EventProcessorControlService.start(EventProcessorControlService.java:105)
+	at org.axonframework.lifecycle.Lifecycle$LifecycleRegistry.lambda$onStart$0(Lifecycle.java:68)
+	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:193)
+	at java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:948)
+	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:482)
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:472)
+	at java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:708)
+	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.util.stream.ReferencePipeline.reduce(ReferencePipeline.java:546)
+	at org.axonframework.config.DefaultConfigurer.invokeLifecycleHandlers(DefaultConfigurer.java:856)
+	at org.axonframework.config.DefaultConfigurer.invokeStartHandlers(DefaultConfigurer.java:802)
+	at org.axonframework.config.DefaultConfigurer$ConfigurationImpl.start(DefaultConfigurer.java:953)
+	at org.axonframework.spring.config.SpringAxonConfiguration.start(SpringAxonConfiguration.java:76)
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:182)
+	at org.springframework.context.support.DefaultLifecycleProcessor.access$200(DefaultLifecycleProcessor.java:53)
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:360)
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:158)
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:122)
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:895)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:554)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:755)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:747)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:402)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:312)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:120)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:99)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:124)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:123)
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.injectDependencies(DependencyInjectionTestExecutionListener.java:118)
+	at org.springframework.test.context.support.DependencyInjectionTestExecutionListener.prepareTestInstance(DependencyInjectionTestExecutionListener.java:83)
+	at org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener.prepareTestInstance(SpringBootDependencyInjectionTestExecutionListener.java:43)
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:248)
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:98)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$5(ClassBasedTestDescriptor.java:341)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:346)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$6(ClassBasedTestDescriptor.java:341)
+	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:193)
+	at java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:175)
+	at java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1384)
+	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:482)
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:472)
+	at java.util.stream.StreamSpliterators$WrappingSpliterator.forEachRemaining(StreamSpliterators.java:313)
+	at java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:743)
+	at java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:742)
+	at java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:647)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:340)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:263)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$2(ClassBasedTestDescriptor.java:256)
+	at java.util.Optional.orElseGet(Optional.java:267)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$3(ClassBasedTestDescriptor.java:255)
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:29)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:108)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:107)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$1(NodeTestTask.java:107)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:107)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:75)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1259)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor.processAllTestClasses(JUnitPlatformTestClassProcessor.java:102)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor.access$000(JUnitPlatformTestClassProcessor.java:82)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor.stop(JUnitPlatformTestClassProcessor.java:78)
+	at org.gradle.api.internal.tasks.testing.SuiteTestClassProcessor.stop(SuiteTestClassProcessor.java:61)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:24)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:94)
+	at com.sun.proxy.$Proxy2.stop(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.stop(TestWorker.java:132)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:24)
+	at org.gradle.internal.remote.internal.hub.MessageHubBackedObjectConnection$DispatchWrapper.dispatch(MessageHubBackedObjectConnection.java:182)
+	at org.gradle.internal.remote.internal.hub.MessageHubBackedObjectConnection$DispatchWrapper.dispatch(MessageHubBackedObjectConnection.java:164)
+	at org.gradle.internal.remote.internal.hub.MessageHub$Handler.run(MessageHub.java:412)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.ManagedExecutorImpl$1.run(ManagedExecutorImpl.java:48)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.gradle.internal.concurrent.ThreadFactoryImpl$ManagedThreadRunnable.run(ThreadFactoryImpl.java:56)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: localhost/0:0:0:0:0:0:0:1:8124
+Caused by: java.net.ConnectException: Connection refused
+	at sun.nio.ch.SocketChannelImpl.checkConnect(Native Method)
+	at sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:716)
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:330)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:334)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:707)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:655)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:581)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:493)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:989)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.lang.Thread.run(Thread.java:750)
+2025-08-18 12:22:54 - Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2025-08-18 12:22:54 - Started CalculatorIntegrationTest in 6.402 seconds (JVM running for 7.422)
+2025-08-18 12:22:54 - HTTP GET http://localhost:53579/api/calculator/health
+2025-08-18 12:22:54 - Accept=[application/json, application/x-jackson-smile, application/cbor, application/*+json]
+2025-08-18 12:22:54 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-18 12:22:54 - Initializing Servlet 'dispatcherServlet'
+2025-08-18 12:22:54 - Detected StandardServletMultipartResolver
+2025-08-18 12:22:54 - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-08-18 12:22:54 - Completed initialization in 23 ms
+2025-08-18 12:22:54 - GET &quot;/api/calculator/health&quot;, parameters={}
+2025-08-18 12:22:54 - Mapped to com.example.calculator.controller.CalculatorController#health()
+2025-08-18 12:22:54 - Using 'application/json', given [application/json, application/x-jackson-smile, application/cbor, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json, application/x-jackson-smile, application/cbor]
+2025-08-18 12:22:54 - Writing [{java.version=1.8.0_462, service=Calculator API, version=1.0.0-DEPRECATED, status=UP}]
+2025-08-18 12:22:54 - Completed 200 OK
+2025-08-18 12:22:54 - Response 200 OK
+2025-08-18 12:22:54 - Reading to [java.util.Map&lt;?, ?&gt;]
+2025-08-18 12:22:54 - HTTP GET http://localhost:53579/api/calculator/add?a=10&amp;b=5
+2025-08-18 12:22:54 - Accept=[application/json, application/x-jackson-smile, application/cbor, application/*+json]
+2025-08-18 12:22:54 - GET &quot;/api/calculator/add?a=10&amp;b=5&quot;, parameters={masked}
+2025-08-18 12:22:54 - Mapped to com.example.calculator.controller.CalculatorController#addNumbers(String, String, HttpServletRequest)
+2025-08-18 12:22:54 - Using deprecated direct addition endpoint
+2025-08-18 12:22:54 - Processing calculation request: CalculationRequest(firstOperand=10, secondOperand=5, operation=addition, userSession=6EFF24B54DB842BAF130B3C51FCC8B6F)
+2025-08-18 12:22:54 - Adding 10 + 5
+2025-08-18 12:22:54 - Result: 15
+2025-08-18 12:22:54 - 
     /* insert com.example.calculator.entity.CalculationHistory
         */ insert 
         into
@@ -220,28 +654,28 @@ Hibernate:
             (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
         values
             (null, ?, ?, ?, ?, ?, ?)
-2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.095]
-2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [10]
-2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [ADDITION]
-2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [15]
-2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [5]
-2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [47D7FA3FBCC6507526FADCE973D9BC65]
-2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [{result=15, deprecated=true, operation=addition}]
-2025-08-07 10:26:21 - Completed 200 OK
-2025-08-07 10:26:21 - Response 200 OK
-2025-08-07 10:26:21 - Reading to [java.util.Map&lt;?, ?&gt;]
-2025-08-07 10:26:21 - HTTP POST http://localhost:62328/api/calculator/calculate
-2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)] as &quot;application/json&quot;
-2025-08-07 10:26:21 - POST &quot;/api/calculator/calculate&quot;, parameters={}
-2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
-2025-08-07 10:26:21 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-sessio (truncated)...]
-2025-08-07 10:26:21 - Received calculation request from IP: 127.0.0.1
-2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)
-2025-08-07 10:26:21 - Adding 10.5 + 5.3
-2025-08-07 10:26:21 - Result: 15.8
-2025-08-07 10:26:21 - 
+2025-08-18 12:22:54 - binding parameter [1] as [TIMESTAMP] - [2025-08-18T12:22:54.464]
+2025-08-18 12:22:54 - binding parameter [2] as [NUMERIC] - [10]
+2025-08-18 12:22:54 - binding parameter [3] as [VARCHAR] - [ADDITION]
+2025-08-18 12:22:54 - binding parameter [4] as [NUMERIC] - [15]
+2025-08-18 12:22:54 - binding parameter [5] as [NUMERIC] - [5]
+2025-08-18 12:22:54 - binding parameter [6] as [VARCHAR] - [6EFF24B54DB842BAF130B3C51FCC8B6F]
+2025-08-18 12:22:54 - Using 'application/json', given [application/json, application/x-jackson-smile, application/cbor, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json, application/x-jackson-smile, application/cbor]
+2025-08-18 12:22:54 - Writing [{result=15, deprecated=true, operation=addition}]
+2025-08-18 12:22:54 - Completed 200 OK
+2025-08-18 12:22:54 - Response 200 OK
+2025-08-18 12:22:54 - Reading to [java.util.Map&lt;?, ?&gt;]
+2025-08-18 12:22:54 - HTTP POST http://localhost:53579/api/calculator/calculate
+2025-08-18 12:22:54 - Accept=[application/json, application/x-jackson-smile, application/cbor, application/*+json]
+2025-08-18 12:22:54 - Writing [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)] as &quot;application/json&quot;
+2025-08-18 12:22:54 - POST &quot;/api/calculator/calculate&quot;, parameters={}
+2025-08-18 12:22:54 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
+2025-08-18 12:22:54 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-sessio (truncated)...]
+2025-08-18 12:22:54 - Received calculation request from IP: 127.0.0.1
+2025-08-18 12:22:54 - Processing calculation request: CalculationRequest(firstOperand=10.5, secondOperand=5.3, operation=addition, userSession=test-session)
+2025-08-18 12:22:54 - Adding 10.5 + 5.3
+2025-08-18 12:22:54 - Result: 15.8
+2025-08-18 12:22:54 - 
     /* insert com.example.calculator.entity.CalculationHistory
         */ insert 
         into
@@ -257,28 +691,28 @@ Hibernate:
             (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
         values
             (null, ?, ?, ?, ?, ?, ?)
-2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.437]
-2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [10.5]
-2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [ADDITION]
-2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [15.8]
-2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [5.3]
-2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [test-session]
-2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [CalculationResponse(calculationId=2, firstOperand=10.5, secondOperand=5.3, operation=addition, resul (truncated)...]
-2025-08-07 10:26:21 - Response 200 OK
-2025-08-07 10:26:21 - Completed 200 OK
-2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse]
-2025-08-07 10:26:21 - HTTP POST http://localhost:62328/api/calculator/calculate
-2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)] as &quot;application/json&quot;
-2025-08-07 10:26:21 - POST &quot;/api/calculator/calculate&quot;, parameters={}
-2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
-2025-08-07 10:26:21 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session- (truncated)...]
-2025-08-07 10:26:21 - Received calculation request from IP: 127.0.0.1
-2025-08-07 10:26:21 - Processing calculation request: CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)
-2025-08-07 10:26:21 - Subtracting 7 - 3
-2025-08-07 10:26:21 - Result: 4
-2025-08-07 10:26:21 - 
+2025-08-18 12:22:54 - binding parameter [1] as [TIMESTAMP] - [2025-08-18T12:22:54.564]
+2025-08-18 12:22:54 - binding parameter [2] as [NUMERIC] - [10.5]
+2025-08-18 12:22:54 - binding parameter [3] as [VARCHAR] - [ADDITION]
+2025-08-18 12:22:54 - binding parameter [4] as [NUMERIC] - [15.8]
+2025-08-18 12:22:54 - binding parameter [5] as [NUMERIC] - [5.3]
+2025-08-18 12:22:54 - binding parameter [6] as [VARCHAR] - [test-session]
+2025-08-18 12:22:54 - Using 'application/json', given [application/json, application/x-jackson-smile, application/cbor, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json, application/x-jackson-smile, application/cbor]
+2025-08-18 12:22:54 - Writing [CalculationResponse(calculationId=2, firstOperand=10.5, secondOperand=5.3, operation=addition, resul (truncated)...]
+2025-08-18 12:22:54 - Completed 200 OK
+2025-08-18 12:22:54 - Response 200 OK
+2025-08-18 12:22:54 - Reading to [com.example.calculator.dto.CalculationResponse]
+2025-08-18 12:22:54 - HTTP POST http://localhost:53579/api/calculator/calculate
+2025-08-18 12:22:54 - Accept=[application/json, application/x-jackson-smile, application/cbor, application/*+json]
+2025-08-18 12:22:54 - Writing [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)] as &quot;application/json&quot;
+2025-08-18 12:22:54 - POST &quot;/api/calculator/calculate&quot;, parameters={}
+2025-08-18 12:22:54 - Mapped to com.example.calculator.controller.CalculatorController#calculate(CalculationRequest, HttpServletRequest)
+2025-08-18 12:22:54 - Read &quot;application/json;charset=UTF-8&quot; to [CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session- (truncated)...]
+2025-08-18 12:22:54 - Received calculation request from IP: 127.0.0.1
+2025-08-18 12:22:54 - Processing calculation request: CalculationRequest(firstOperand=7, secondOperand=3, operation=subtraction, userSession=test-session-history)
+2025-08-18 12:22:54 - Subtracting 7 - 3
+2025-08-18 12:22:54 - Result: 4
+2025-08-18 12:22:54 - 
     /* insert com.example.calculator.entity.CalculationHistory
         */ insert 
         into
@@ -294,22 +728,22 @@ Hibernate:
             (id, calculation_time, first_operand, operation_type, result, second_operand, user_session) 
         values
             (null, ?, ?, ?, ?, ?, ?)
-2025-08-07 10:26:21 - binding parameter [1] as [TIMESTAMP] - [2025-08-07T10:26:21.482]
-2025-08-07 10:26:21 - binding parameter [2] as [NUMERIC] - [7]
-2025-08-07 10:26:21 - binding parameter [3] as [VARCHAR] - [SUBTRACTION]
-2025-08-07 10:26:21 - binding parameter [4] as [NUMERIC] - [4]
-2025-08-07 10:26:21 - binding parameter [5] as [NUMERIC] - [3]
-2025-08-07 10:26:21 - binding parameter [6] as [VARCHAR] - [test-session-history]
-2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [CalculationResponse(calculationId=3, firstOperand=7, secondOperand=3, operation=subtraction, result= (truncated)...]
-2025-08-07 10:26:21 - Response 200 OK
-2025-08-07 10:26:21 - Completed 200 OK
-2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse]
-2025-08-07 10:26:21 - HTTP GET http://localhost:62328/api/calculator/history?session=test-session-history&amp;limit=5
-2025-08-07 10:26:21 - Accept=[application/json, application/*+json]
-2025-08-07 10:26:21 - GET &quot;/api/calculator/history?session=test-session-history&amp;limit=5&quot;, parameters={masked}
-2025-08-07 10:26:21 - Mapped to com.example.calculator.controller.CalculatorController#getHistory(String, int, HttpServletRequest)
-2025-08-07 10:26:21 - 
+2025-08-18 12:22:54 - binding parameter [1] as [TIMESTAMP] - [2025-08-18T12:22:54.587]
+2025-08-18 12:22:54 - binding parameter [2] as [NUMERIC] - [7]
+2025-08-18 12:22:54 - binding parameter [3] as [VARCHAR] - [SUBTRACTION]
+2025-08-18 12:22:54 - binding parameter [4] as [NUMERIC] - [4]
+2025-08-18 12:22:54 - binding parameter [5] as [NUMERIC] - [3]
+2025-08-18 12:22:54 - binding parameter [6] as [VARCHAR] - [test-session-history]
+2025-08-18 12:22:54 - Using 'application/json', given [application/json, application/x-jackson-smile, application/cbor, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json, application/x-jackson-smile, application/cbor]
+2025-08-18 12:22:54 - Writing [CalculationResponse(calculationId=3, firstOperand=7, secondOperand=3, operation=subtraction, result= (truncated)...]
+2025-08-18 12:22:54 - Completed 200 OK
+2025-08-18 12:22:54 - Response 200 OK
+2025-08-18 12:22:54 - Reading to [com.example.calculator.dto.CalculationResponse]
+2025-08-18 12:22:54 - HTTP GET http://localhost:53579/api/calculator/history?session=test-session-history&amp;limit=5
+2025-08-18 12:22:54 - Accept=[application/json, application/x-jackson-smile, application/cbor, application/*+json]
+2025-08-18 12:22:54 - GET &quot;/api/calculator/history?session=test-session-history&amp;limit=5&quot;, parameters={masked}
+2025-08-18 12:22:54 - Mapped to com.example.calculator.controller.CalculatorController#getHistory(String, int, HttpServletRequest)
+2025-08-18 12:22:54 - 
     /* dynamic native SQL query */ SELECT
         * 
     FROM
@@ -327,13 +761,13 @@ Hibernate:
         user_session = ? 
     ORDER BY
         calculation_time DESC LIMIT ?
-2025-08-07 10:26:21 - binding parameter [1] as [VARCHAR] - [test-session-history]
-2025-08-07 10:26:21 - binding parameter [2] as [INTEGER] - [5]
-2025-08-07 10:26:21 - Using 'application/json', given [application/json, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json]
-2025-08-07 10:26:21 - Writing [[CalculationResponse(calculationId=3, firstOperand=7.00, secondOperand=3.00, operation=subtraction,  (truncated)...]
-2025-08-07 10:26:21 - Completed 200 OK
-2025-08-07 10:26:21 - Response 200 OK
-2025-08-07 10:26:21 - Reading to [com.example.calculator.dto.CalculationResponse[]]
+2025-08-18 12:22:54 - binding parameter [1] as [VARCHAR] - [test-session-history]
+2025-08-18 12:22:54 - binding parameter [2] as [INTEGER] - [5]
+2025-08-18 12:22:54 - Using 'application/json', given [application/json, application/x-jackson-smile, application/cbor, application/*+json] and supported [application/json, application/*+json, application/json, application/*+json, application/x-jackson-smile, application/cbor]
+2025-08-18 12:22:54 - Writing [[CalculationResponse(calculationId=3, firstOperand=7.00, secondOperand=3.00, operation=subtraction,  (truncated)...]
+2025-08-18 12:22:54 - Completed 200 OK
+2025-08-18 12:22:54 - Response 200 OK
+2025-08-18 12:22:54 - Reading to [com.example.calculator.dto.CalculationResponse[]]
 </pre>
 </span>
 </div>
@@ -345,7 +779,7 @@ Hibernate:
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 6.9.4</a> at Aug 7, 2025 10:26:21 AM</p>
+<a href="http://www.gradle.org">Gradle 5.6.4</a> at Aug 18, 2025 12:22:56 PM</p>
 </div>
 </div>
 </body>

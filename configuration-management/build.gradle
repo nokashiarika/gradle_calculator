@@ -1,0 +1,34 @@
+plugins {
+    id 'java-library'
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+description = 'Configuration Management - Enterprise configuration for calculator settings'
+
+dependencies {
+    // Spring Boot configuration
+    implementation "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-configuration-processor:${springBootVersion}"
+    
+    // Spring Cloud Config (ridiculous for calculator)
+    implementation "org.springframework.cloud:spring-cloud-starter-config:2.2.8.RELEASE"
+    
+    // Vault integration for calculator secrets (absurd)
+    implementation "org.springframework.cloud:spring-cloud-starter-vault-config:2.2.5.RELEASE"
+    
+    // Kubernetes ConfigMap support (overkill)
+    implementation "org.springframework.cloud:spring-cloud-starter-kubernetes-config:1.1.10.RELEASE"
+    
+    // Consul KV store (insane for calculator config)
+    implementation "org.springframework.cloud:spring-cloud-starter-consul-config:2.2.6.RELEASE"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = false
+}

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.example.addition.AdditionServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-08-07T17:26:21" hostname="Parsas-MacBook-Pro.local" time="0.008">
+<testsuite name="com.example.addition.AdditionServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-08-18T19:22:54" hostname="bcd074102795" time="0.005">
   <properties/>
   <testcase name="testAddWithNullValues()" classname="com.example.addition.AdditionServiceTest" time="0.002"/>
-  <testcase name="testAddMultipleWithNullArray()" classname="com.example.addition.AdditionServiceTest" time="0.001"/>
-  <testcase name="testAddTwoBigDecimals()" classname="com.example.addition.AdditionServiceTest" time="0.002"/>
-  <testcase name="testDeprecatedDoubleAddition()" classname="com.example.addition.AdditionServiceTest" time="0.001"/>
+  <testcase name="testAddMultipleWithNullArray()" classname="com.example.addition.AdditionServiceTest" time="0.0"/>
+  <testcase name="testAddTwoBigDecimals()" classname="com.example.addition.AdditionServiceTest" time="0.001"/>
+  <testcase name="testDeprecatedDoubleAddition()" classname="com.example.addition.AdditionServiceTest" time="0.0"/>
   <testcase name="testAddMultipleNumbers()" classname="com.example.addition.AdditionServiceTest" time="0.0"/>
-  <system-out><![CDATA[2025-08-07 10:26:21 - Adding null + 1
-2025-08-07 10:26:21 - Adding 1 + null
-2025-08-07 10:26:21 - Adding 10.5 + 5.3
-2025-08-07 10:26:21 - Result: 15.8
-2025-08-07 10:26:21 - Using deprecated double addition method
+  <system-out><![CDATA[2025-08-18 12:22:54 - Adding null + 1
+2025-08-18 12:22:54 - Adding 1 + null
+2025-08-18 12:22:54 - Adding 10.5 + 5.3
+2025-08-18 12:22:54 - Result: 15.8
+2025-08-18 12:22:54 - Using deprecated double addition method
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

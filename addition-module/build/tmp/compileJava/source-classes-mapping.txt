@@ -1,6 +1,0 @@
-com/example/addition/AdditionConfiguration.java
- com.example.addition.AdditionConfiguration
-com/example/addition/AdditionService.java
- com.example.addition.AdditionService
-com/example/addition/AdditionCalculator.java
- com.example.addition.AdditionCalculator

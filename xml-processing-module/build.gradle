@@ -1,0 +1,13 @@
+dependencies {
+    // JAXB for XML processing (removed from JDK 11+)
+    implementation "javax.xml.bind:jaxb-api:${jaxbVersion}"
+    implementation "com.sun.xml.bind:jaxb-impl:${jaxbVersion}"
+    implementation "javax.activation:activation:${activationVersion}"
+    
+    // Spring OXM for XML marshalling
+    implementation "org.springframework:spring-oxm:${springOxmVersion}"
+}
+
+// Use extension for jar configuration
+jar commonJarConfig
+bootJar commonBootJarConfig

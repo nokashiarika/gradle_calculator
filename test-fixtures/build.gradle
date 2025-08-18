@@ -1,0 +1,36 @@
+plugins {
+    id 'java-test-fixtures'
+    id 'java-library'
+}
+
+description = 'Test Fixtures - Shared test data and utilities for calculator testing'
+
+dependencies {
+    // Test fixture dependencies
+    api project(':calculator-api')
+    api project(':value-module')
+    
+    // Testing frameworks
+    api "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+    api "org.testcontainers:junit-jupiter:1.15.3"
+    api "org.testcontainers:postgresql:1.15.3"
+    
+    // Property-based testing (overkill for calculator)
+    api "net.jqwik:jqwik:1.5.6"
+    
+    // Mutation testing (absurd for simple math)
+    api "org.pitest:pitest-junit5-plugin:0.14"
+    
+    // Chaos engineering for calculator (insane)
+    api "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+    api "de.codecentric:chaos-monkey-spring-boot:2.3.10"
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+}
+
+bootJar {
+    enabled = false
+}

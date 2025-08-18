@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Calculator SPI - Service Provider Interface for extensible calculator operations'
+
+dependencies {
+    // SPI depends on API
+    api project(':calculator-api')
+    
+    // Contracts for validation
+    api project(':calculator-contracts')
+    
+    // Audit everything
+    implementation project(':audit-framework')
+}
+
+jar {
+    enabled = true
+    archiveClassifier = ''
+    manifest {
+        attributes(
+            'Implementation-Title': 'Calculator SPI',
+            'Implementation-Version': version,
+            'SPI-Version': '1.0.0-DEPRECATED',
+            'Automatic-Module-Name': 'calculator.spi'
+        )
+    }
+}
+
+bootJar {
+    enabled = false
+}

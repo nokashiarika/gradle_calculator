@@ -1,2 +1,7 @@
 Manifest-Version: 1.0
+Implementation-Title: Addition Module
+Implementation-Version: 1.1.0
+Built-By: parsjora
+Built-Date: Mon Aug 18 12:21:45 PDT 2025
+Built-JDK: 1.8.0_462
 

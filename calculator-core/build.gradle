@@ -41,6 +41,10 @@ dependencies {
     implementation project(':addition-module')    // Internal calculation logic
     implementation project(':subtraction-module') // Internal calculation logic
     
+    // Java 8 specific modules (incompatible with Java 17)
+    implementation project(':xml-processing-module')
+    implementation project(':legacy-security-module')
+    
     // Spring Boot starters - versions managed by platform
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -69,7 +73,7 @@ dependencies {
 
 // Application configuration
 application {
-    mainClass = 'com.example.calculator.CalculatorApplication'
+    mainClassName = 'com.example.calculator.CalculatorApplication'
     applicationDefaultJvmArgs = [
         '-Xms256m',
         '-Xmx1g',
@@ -81,7 +85,7 @@ application {
 // Distribution configuration
 distributions {
     main {
-        distributionBaseName = 'calculator-app'
+        baseName = 'calculator-app'
         contents {
             from(tasks.bootJar) {
                 into 'lib'
@@ -252,7 +256,7 @@ jar {
             'Implementation-Title': 'Calculator Core Application',
             'Implementation-Version': version,
             'Implementation-Vendor': 'Calculator Team',
-            'Main-Class': application.mainClass.get(),
+            'Main-Class': application.mainClassName,
             'Class-Path': configurations.runtimeClasspath.files.collect { it.name }.join(' '),
             'Built-By': System.getProperty('user.name'),
             'Built-Date': new Date(),
@@ -280,7 +284,7 @@ bootJar {
         attributes(
             'Implementation-Title': 'Calculator Spring Boot Application',
             'Implementation-Version': version,
-            'Start-Class': application.mainClass.get(),
+            'Start-Class': application.mainClassName,
             'Spring-Boot-Version': '2.3.12.RELEASE'
         )
     }
