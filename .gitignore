@@ -69,3 +69,15 @@ out/
 
 # Generated files
 **/generated/
+
+# Patch files
+*.patch
+
+# Shell scripts (if temporary)
+*.sh
+
+# MDF files
+*.mdf
+
+# Text files (if temporary)
+*.txt
