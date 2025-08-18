@@ -4,6 +4,19 @@ build/
 **/build/
 !gradle-wrapper.jar
 
+# Lock files
+*.lock
+*.lockfile
+gradle.lockfile
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.lock
+Pipfile.lock
+poetry.lock
+Cargo.lock
+*.resolved
+
 # IDE files
 .idea/
 *.iml
